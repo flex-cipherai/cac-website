@@ -110,7 +110,7 @@
     doc.text(clean(report.company.name).slice(0, 44), MARGIN, 36);
     font('normal', 10); ink([207, 201, 195]);
     var dateStr = new Date(report.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    doc.text(clean((who.name ? 'Gap report prepared for ' + who.name + '  |  ' : '') + dateStr), MARGIN, 44);
+    doc.text(clean((who.name ? 'Gap report prepared for ' + who.name + '  |  ' : '') + (report.scope ? report.scope.label + '  |  ' : '') + dateStr), MARGIN, 44);
     y = 62;
 
     // ── Readiness ────────────────────────────────────────────────
@@ -125,6 +125,10 @@
     for (var i = 0; i < rl.length; i++) doc.text(rl[i], MARGIN + 34, y + 16 + i * 4.4);
     y += 38;
 
+    if (report.executive_summary) {
+      heading('The short version');
+      para(report.executive_summary, { size: 10.5, lh: 5.2, color: INK, after: 2 });
+    }
     if (report.company.summary && report.readiness.summary) {
       para(report.company.summary, { size: 10, lh: 5, after: 2 });
     }
@@ -168,9 +172,13 @@
       var parts = [
         { t: g.finding, s: 'normal', c: BODY },
         g.evidence ? { t: 'You told us: ' + g.evidence, s: 'italic', c: MUTED } : null,
+        g.root_cause ? { t: 'Why it happens: ' + g.root_cause, s: 'normal', c: BODY } : null,
         g.impact ? { t: 'Impact: ' + g.impact, s: 'normal', c: BODY } : null,
-        g.opportunity ? { t: 'Opportunity: ' + g.opportunity, s: 'normal', c: BODY } : null
-      ].filter(Boolean);
+        g.opportunity ? { t: 'Opportunity: ' + g.opportunity, s: 'normal', c: BODY } : null,
+        g.first_steps && g.first_steps.length ? { t: 'Start on this yourself:', s: 'bold', c: INK } : null
+      ].concat((g.first_steps || []).map(function (st, n) { return { t: (n + 1) + '.  ' + st, s: 'normal', c: BODY, indent: 4 }; }))
+        .concat(g.measure ? [{ t: 'Track: ' + g.measure, s: 'bold', c: INK }] : [])
+        .filter(Boolean);
       var h = 14;
       parts.forEach(function (p) { font(p.s, 9.5); h += doc.splitTextToSize(clean(p.t), inner).length * 4.5 + 1.5; });
       h += 9;
@@ -190,7 +198,7 @@
       for (var t = 0; t < titleLines.length; t++) { doc.text(titleLines[t], MARGIN + 6, y + 3.5); y += 5; }
       y += 0.5;
       parts.forEach(function (p) {
-        para(p.t, { size: 9.5, lh: 4.5, style: p.s, color: p.c, x: MARGIN + 6, w: inner, after: 1.5 });
+        para(p.t, { size: 9.5, lh: 4.5, style: p.s, color: p.c, x: MARGIN + 6 + (p.indent || 0), w: inner - (p.indent || 0), after: 1.5 });
       });
       var value = g.roi && g.roi.quantified
         ? money(g.roi.annual_low, cur) + ' to ' + money(g.roi.annual_high, cur) + ' a year  |  ' + g.roi.hours_per_week_recovered + ' h/week back'
@@ -205,9 +213,10 @@
     });
 
     // ── Areas ────────────────────────────────────────────────────
-    heading('How each area scored');
+    heading(report.scope && report.scope.type === 'department' ? 'How each topic scored' : 'How each area scored');
     report.areas.forEach(function (a) {
       var lines = doc.splitTextToSize(clean(a.finding), CONTENT_W - 50);
+      if (a.good_practice) lines = lines.concat(doc.splitTextToSize(clean('What good looks like: ' + a.good_practice), CONTENT_W - 50));
       ensure(10 + lines.length * 4.2);
       font('bold', 9.5); ink(INK); doc.text(clean(a.label), MARGIN, y + 3);
       font('normal', 9); ink(MUTED); doc.text(a.score == null ? 'n/a' : a.score + ' / 5', PAGE_W - MARGIN, y + 3, { align: 'right' });
@@ -226,15 +235,23 @@
       report.strengths.forEach(function (s) { para('-  ' + s, { size: 9.5, lh: 4.6, after: 1 }); });
     }
 
+    if (report.risks && report.risks.length) {
+      heading('Risks worth knowing about');
+      report.risks.forEach(function (rk) {
+        para(rk.title, { size: 10, lh: 4.8, style: 'bold', color: INK, after: 0.5 });
+        para(rk.detail, { size: 9.5, lh: 4.6, after: 2.5 });
+      });
+    }
+
     // ── What this report does not include ────────────────────────
-    var boxLines = doc.splitTextToSize(clean('This report lists the gaps and the value of closing them. It does not put the gaps in priority order, and it does not include a cost estimate for each opportunity. To get those details, contact us and we will take you through them.'), CONTENT_W - 14);
+    var boxLines = doc.splitTextToSize(clean('This report sets out the gaps, why they happen, first steps you can take yourself and the value of closing them. It does not put the gaps in priority order or price each solution. If you would like to explore solutions, leave your details on the report page or contact us, and we will get in touch.'), CONTENT_W - 14);
     var boxH = 30 + boxLines.length * 4.6;
     ensure(boxH + 6);
     y += 6;
     fill(PAPER); stroke(RULE); doc.setLineWidth(0.3);
     doc.roundedRect(MARGIN, y, CONTENT_W, boxH, 3, 3, 'FD');
     fill(RED); doc.rect(MARGIN, y, 1.6, boxH, 'F');
-    font('bold', 11.5); ink(INK); doc.text('What this report does not include', MARGIN + 8, y + 9);
+    font('bold', 11.5); ink(INK); doc.text('Want help with the solutions?', MARGIN + 8, y + 9);
     font('normal', 9.5); ink(BODY);
     for (var b = 0; b < boxLines.length; b++) doc.text(boxLines[b], MARGIN + 8, y + 16 + b * 4.6);
     var by = y + 16 + boxLines.length * 4.6 + 3;

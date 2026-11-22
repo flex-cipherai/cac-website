@@ -303,3 +303,36 @@
 .gcr-next-done { border-left-color: var(--green, #1f7a4d); }
 .gcr-next-done h3:focus { outline: none; }
 .gcr-next-done .btn-row { margin-top: 16px; }
+
+/* ===== Review scope: whole business or one department ===== */
+.gc-scope { border: 0; margin: 0 0 28px; padding: 0; max-width: 760px; min-width: 0; }
+.gc-scope legend { margin-bottom: 12px; font-size: 0.875rem; font-weight: 700; color: var(--fg); }
+.gc-scope-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gc-scope-card { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border: 1.5px solid var(--rule-strong); border-radius: var(--r-sm); background: var(--card); cursor: pointer; transition: border-color var(--t), box-shadow var(--t), background var(--t); }
+.gc-scope-card input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--red); cursor: pointer; }
+.gc-scope-body { display: grid; gap: 5px; }
+.gc-scope-body strong { font-size: 1rem; color: var(--fg); }
+.gc-scope-body span { font-size: 0.875rem; line-height: 1.5; color: var(--fg-body); }
+.gc-scope-card.is-checked { border-color: var(--red); background: rgba(216, 42, 16, 0.04); box-shadow: 0 0 0 3px rgba(216, 42, 16, 0.1); }
+.gc-scope-card:focus-within { outline: 3px solid var(--focus, var(--red)); outline-offset: 2px; }
+@media (hover: hover) { .gc-scope-card:hover { border-color: var(--red); } }
+.gc-scope.has-error .gc-scope-card { border-color: var(--red); }
+.gc-scope > .gc-error { margin-top: 8px; }
+.gc-dept { margin-top: 18px; max-width: 420px; }
+.gc-dept[hidden] { display: none; }
+@media (max-width: 640px) { .gc-scope-options { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Report: summary, self-help steps, measures, good practice, risks ===== */
+.gcr-exec { margin-top: 24px; padding: 18px 20px; border-left: 4px solid var(--red); background: var(--paper); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.gcr-exec-h { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px; }
+.gcr-exec p { font-size: 1.0625rem; line-height: 1.6; color: var(--fg); max-width: 72ch; }
+.gcr-steps { margin-top: 14px; padding: 12px 14px; background: var(--paper); border-radius: var(--r-sm); }
+.gcr-steps-h { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text); margin-bottom: 6px; }
+.gcr-steps ol { list-style: decimal; padding-left: 20px; display: grid; gap: 4px; }
+.gcr-steps li { color: var(--fg-body); font-size: 0.9375rem; line-height: 1.5; }
+.gcr-measure { margin-top: 10px; font-size: 0.875rem; font-weight: 600; color: var(--fg) !important; }
+.gcr-good { margin-top: 6px; font-size: 0.875rem !important; color: var(--fg-muted) !important; }
+.gcr-risk { padding: 12px 0; border-top: 1px solid var(--rule); }
+.gcr-risk:first-of-type { border-top: 0; padding-top: 0; }
+.gcr-risk strong { display: block; color: var(--fg); margin-bottom: 2px; }
+.gcr-risk p { color: var(--fg-body); max-width: 72ch; }

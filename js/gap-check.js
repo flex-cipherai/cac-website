@@ -147,12 +147,49 @@
     if (!inputEl) return;
     var msg = form.querySelector('[data-error-for="' + name + '"]');
     if (msg) { msg.textContent = text || ''; msg.hidden = !text; }
+    if (!inputEl.closest) { // a radio group
+      scopeBox.classList.toggle('has-error', !!text);
+      return;
+    }
     var wrap = inputEl.closest('.gc-field');
     if (wrap) wrap.classList.toggle('has-error', !!text);
     if (text) inputEl.setAttribute('aria-invalid', 'true'); else inputEl.removeAttribute('aria-invalid');
   }
 
+  function focusField(name) {
+    var f = form.elements[name];
+    if (!f) return;
+    if (f.focus) f.focus(); else if (f[0]) f[0].focus();
+  }
+
+  // What to review: the whole business, or one department in depth.
+  var scopeBox = document.getElementById('gc-scope');
+  var deptField = document.getElementById('gc-dept-field');
+  var deptHint = document.getElementById('gc-department-hint');
+  var DEPT_HINT = deptHint.textContent;
+  function reviewType() { return form.elements.review_type.value; }
+  function syncScope() {
+    var dept = reviewType() === 'department';
+    deptField.hidden = !dept;
+    Array.prototype.forEach.call(scopeBox.querySelectorAll('.gc-scope-card'), function (c) {
+      c.classList.toggle('is-checked', c.querySelector('input').checked);
+    });
+    if (!dept) { form.elements.department.value = ''; setFieldError('department', ''); }
+    var opt = form.elements.department.selectedOptions && form.elements.department.selectedOptions[0];
+    deptHint.textContent = opt && opt.getAttribute('data-blurb') ? 'We will cover: ' + opt.getAttribute('data-blurb') : DEPT_HINT;
+  }
+  Array.prototype.forEach.call(scopeBox.querySelectorAll('input[name="review_type"]'), function (r) {
+    r.addEventListener('change', function () {
+      syncScope();
+      setFieldError('review_type', '');
+      if (r.checked && r.value === 'department') form.elements.department.focus({ preventScroll: true });
+    });
+  });
+  form.elements.department.addEventListener('change', syncScope);
+
   var validators = {
+    review_type: function (v) { return v ? '' : 'Choose the whole business or one department.'; },
+    department: function (v) { return reviewType() !== 'department' || v ? '' : 'Choose the department you want reviewed.'; },
     company_name: function (v) { return v.trim() ? '' : 'Enter your business name.'; },
     website: function (v) { var s = v.trim(); return !s || (/\./.test(s) && !/\s/.test(s)) ? '' : 'Check the address, like www.company.com, or leave it empty.'; },
     currency: function (v) { return v ? '' : 'Choose the currency for your report.'; }
@@ -170,7 +207,7 @@
   function validateAll() {
     var first = null;
     Object.keys(validators).forEach(function (name) {
-      var v = form.elements[name].type === 'checkbox' ? '' : form.elements[name].value;
+      var v = form.elements[name].type === 'checkbox' ? '' : form.elements[name].value || '';
       var msg = validators[name](v);
       setFieldError(name, msg);
       if (msg && !first) first = name;
@@ -186,7 +223,7 @@
       setAlert(formError, '');
     });
     f.addEventListener('blur', function () {
-      if (f.type !== 'checkbox' && f.value && validators[f.name]) setFieldError(f.name, validators[f.name](f.value));
+      if (f.type !== 'checkbox' && f.type !== 'radio' && f.value && validators[f.name]) setFieldError(f.name, validators[f.name](f.value));
     });
   });
 
@@ -202,7 +239,7 @@
     if (sending) return;
     setAlert(formError, '');
     var bad = validateAll();
-    if (bad) { form.elements[bad].focus(); return; }
+    if (bad) { focusField(bad); return; }
 
     sending = true;
     submitBtn.disabled = true;
@@ -213,6 +250,8 @@
       company_name: form.elements.company_name.value.trim(),
       website: form.elements.website.value.trim(),
       currency: form.elements.currency.value,
+      review_type: reviewType(),
+      department: reviewType() === 'department' ? form.elements.department.value : '',
       heard_from: form.elements.heard_from.value,
       heard_from_other: form.elements.heard_from.value === 'other' ? form.elements.heard_from_other.value.trim() : '',
       page_url: window.location.href.split('#')[0].slice(0, 300),
@@ -239,7 +278,7 @@
           applyProgress(d.progress, false);
           renderSuggestions(d.suggested_replies);
           setStage('chat');
-          track('gap_check_start');
+          track('gap_check_start', { review_type: payload.review_type, department: payload.department || null });
           setTimeout(function () { input.focus({ preventScroll: true }); }, 350);
           return;
         }
@@ -247,7 +286,7 @@
           var firstField = null;
           Object.keys(d.fields).forEach(function (k) { setFieldError(k, d.fields[k]); if (!firstField && form.elements[k]) firstField = k; });
           startFailed('');
-          if (firstField) form.elements[firstField].focus();
+          if (firstField) focusField(firstField);
           return;
         }
         track('gap_check_error', { stage: 'start', status: String(r.status), code: String(d.error || '') });
@@ -322,6 +361,8 @@
       var li = el('li', a.covered ? 'is-covered' : '', a.label);
       areasList.appendChild(li);
     });
+    var unit = $('#gc-unit');
+    if (unit) unit.textContent = p.review_type === 'department' ? 'topics' : 'areas';
     $('#gc-covered').textContent = String(p.covered_count);
     $('#gc-total').textContent = String(p.total_areas);
     $('#gc-meter-fill').style.width = Math.round((p.covered_count / Math.max(1, p.total_areas)) * 100) + '%';
@@ -522,7 +563,7 @@
     var head = el('header', 'gcr-head');
     head.appendChild(scoreRing(report.readiness.score));
     var info = el('div', 'gcr-head-info');
-    info.appendChild(el('p', 'gcr-eyebrow', 'Automation Scoper report'));
+    info.appendChild(el('p', 'gcr-eyebrow', 'Automation Scoper report' + (report.scope ? ' · ' + report.scope.label : '')));
     var title = el('h2', 'gcr-title', report.company.name);
     title.id = 'gc-report-title';
     title.tabIndex = -1;
@@ -540,6 +581,12 @@
     actions.appendChild(pdf);
     head.appendChild(actions);
     reportBox.appendChild(head);
+    if (report.executive_summary) {
+      var exec = el('section', 'gcr-exec');
+      exec.appendChild(el('h3', 'gcr-exec-h', 'The short version'));
+      exec.appendChild(el('p', '', report.executive_summary));
+      reportBox.appendChild(exec);
+    }
     if (report.company.summary) reportBox.appendChild(el('p', 'gcr-company', report.company.summary));
 
     /* Projected return */
@@ -573,9 +620,19 @@
       card.appendChild(el('p', '', g.finding));
       if (g.evidence) card.appendChild(el('p', 'gcr-evidence', 'You told us: ' + g.evidence));
       var dl = el('dl', 'gcr-dl');
+      if (g.root_cause) { dl.appendChild(el('dt', '', 'Why it happens')); dl.appendChild(el('dd', '', g.root_cause)); }
       if (g.impact) { dl.appendChild(el('dt', '', 'Impact')); dl.appendChild(el('dd', '', g.impact)); }
       if (g.opportunity) { dl.appendChild(el('dt', '', 'Opportunity')); dl.appendChild(el('dd', '', g.opportunity)); }
       if (dl.children.length) card.appendChild(dl);
+      if (g.first_steps && g.first_steps.length) {
+        var steps = el('div', 'gcr-steps');
+        steps.appendChild(el('p', 'gcr-steps-h', 'Start on this yourself'));
+        var ol = el('ol');
+        g.first_steps.forEach(function (st) { ol.appendChild(el('li', '', st)); });
+        steps.appendChild(ol);
+        card.appendChild(steps);
+      }
+      if (g.measure) card.appendChild(el('p', 'gcr-measure', 'Track: ' + g.measure));
       var foot = el('div', 'gcr-gap-foot');
       if (g.roi && g.roi.quantified) {
         foot.appendChild(el('strong', '', money(g.roi.annual_low, cur) + ' to ' + money(g.roi.annual_high, cur) + ' a year'));
@@ -590,7 +647,8 @@
     reportBox.appendChild(gaps);
 
     /* Areas */
-    var areas = section('How each area scored');
+    var dept = report.scope && report.scope.type === 'department';
+    var areas = section(dept ? 'How each topic scored' : 'How each area scored');
     var grid = el('div', 'gcr-areas');
     report.areas.forEach(function (a) {
       var row = el('div', 'gcr-arearow');
@@ -607,6 +665,7 @@
         row.appendChild(bar);
       }
       row.appendChild(el('p', '', a.finding));
+      if (a.good_practice) row.appendChild(el('p', 'gcr-good', 'What good looks like: ' + a.good_practice));
       grid.appendChild(row);
     });
     areas.appendChild(grid);
@@ -620,7 +679,18 @@
       reportBox.appendChild(str);
     }
 
-    /* The ask: explore closing the gaps with us */
+    if (report.risks && report.risks.length) {
+      var risks = section('Risks worth knowing about');
+      report.risks.forEach(function (rk) {
+        var item = el('div', 'gcr-risk');
+        item.appendChild(el('strong', '', rk.title));
+        item.appendChild(el('p', '', rk.detail));
+        risks.appendChild(item);
+      });
+      reportBox.appendChild(risks);
+    }
+
+    /* The ask: explore solutions with us */
     reportBox.appendChild(state.contacted ? contactThanks() : contactCard());
 
     var notes = el('div', 'gcr-notes');
@@ -639,7 +709,7 @@
     var box = el('section', 'gcr-next gcr-next-done');
     box.setAttribute('aria-live', 'polite');
     box.appendChild(el('h3', '', 'Thanks. We will be in touch.'));
-    box.appendChild(el('p', '', 'Someone from SDFM Group will contact you within one working day to take you through these findings, the order we would tackle them in and what each would cost.'));
+    box.appendChild(el('p', '', 'Someone from SDFM Group will get in touch within one working day, by email or phone, to talk through solutions for these gaps, the order we would tackle them in and what each would cost.'));
     var btns = el('div', 'btn-row');
     btns.appendChild(ctaButton('Message us on WhatsApp now', whatsappLink('Hi SDFM, I just finished the automation scoper for ' + (state.company || 'my business') + '.'), 'btn-secondary', 'whatsapp', true));
     box.appendChild(btns);
@@ -670,8 +740,8 @@
 
   function contactCard() {
     var box = el('section', 'gcr-next gcr-contact');
-    box.appendChild(el('h3', '', 'Want to close these gaps?'));
-    box.appendChild(el('p', '', 'This report shows the gaps and what closing them is worth. It does not put them in priority order or price each one. If you would like to explore the solutions, leave your details and we will contact you to take you through them. No obligation.'));
+    box.appendChild(el('h3', '', 'Want to explore solutions for these gaps?'));
+    box.appendChild(el('p', '', 'The report is yours either way. If you would like help, leave your details and we will contact you to talk through solutions, the order to tackle them in and what each would cost. No call to book, no obligation.'));
     var f = el('form', 'gc-form gcr-contact-form');
     f.noValidate = true;
     var grid = el('div', 'gc-grid');
@@ -791,7 +861,7 @@
     btn.textContent = 'Preparing PDF…';
     var ready = window.SDFMGapPdf && (window.jspdf || window.jsPDF)
       ? Promise.resolve()
-      : loadScript('/js/vendor/jspdf.umd.min.js').then(function () { return loadScript('/js/gap-check-pdf.js?v=5'); });
+      : loadScript('/js/vendor/jspdf.umd.min.js').then(function () { return loadScript('/js/gap-check-pdf.js?v=6'); });
     ready.then(function () {
       return window.SDFMGapPdf.download(state.report, { name: state.name || state.company });
     }).then(function () {

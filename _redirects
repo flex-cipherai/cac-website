@@ -5,7 +5,6 @@
 /contact.html             /contact             301!
 /ai-gap-check.html        /ai-gap-check        301!
 /privacy-policy.html      /privacy-policy      301!
-/book.html                /book                301!
 /sample-report.html       /sample-report       301!
 /case-summaries.html      /case-summaries      301!
 
@@ -24,3 +23,8 @@
 /diy-guide.html          /ai-gap-check        301!
 /thanks/assessment       /ai-gap-check        301!
 /thanks/guide            /ai-gap-check        301!
+
+# Call booking retired: visitors leave their details and we contact them
+/book                     /contact             301!
+/book.html                /contact             301!
+/book/*                   /contact             301!
