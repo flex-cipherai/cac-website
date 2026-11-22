@@ -1,6 +1,8 @@
 /* ============================================
    SDFM GROUP LIMITED — Automation Scoper
-   The free assessment tool on /ai-gap-check. Three stages: details, conversation, report.
+   The free assessment tool on /ai-gap-check. Three stages: the business, conversation, report.
+   Nothing personal is asked up front. At the end of the report the visitor may leave their details to be
+   contacted ("contact" action), which makes them an active lead in the CRM's sales pipeline.
    Everything goes through the gap-assessment Edge Function, which holds the AI key and the rules;
    this file only shows what comes back. All text from the server is written with textContent, never
    innerHTML, because it was produced by an AI model.
@@ -23,7 +25,7 @@
 
   var state = {
     token: null, name: '', company: '', stage: 'details', busy: false, canFinish: false, ready: false,
-    atLimit: false, report: null, messages: 0, replies: 0, pdfBusy: false
+    atLimit: false, report: null, messages: 0, replies: 0, pdfBusy: false, contacted: false
   };
 
   var $ = function (sel, ctx) { return (ctx || root).querySelector(sel); };
@@ -151,12 +153,9 @@
   }
 
   var validators = {
-    full_name: function (v) { return v.trim().length >= 2 ? '' : 'Enter your full name.'; },
-    email: function (v) { return EMAIL_RE.test(v.trim()) ? '' : 'Enter your work email, like name@company.com'; },
-    company_name: function (v) { return v.trim() ? '' : 'Enter your company name.'; },
-    website: function (v) { var s = v.trim(); return s && /\./.test(s) && !/\s/.test(s) ? '' : 'Enter your website, like www.company.com'; },
-    currency: function (v) { return v ? '' : 'Choose the currency for your report.'; },
-    consent: function () { return form.elements.consent.checked ? '' : 'Tick the box to continue.'; }
+    company_name: function (v) { return v.trim() ? '' : 'Enter your business name.'; },
+    website: function (v) { var s = v.trim(); return !s || (/\./.test(s) && !/\s/.test(s)) ? '' : 'Check the address, like www.company.com, or leave it empty.'; },
+    currency: function (v) { return v ? '' : 'Choose the currency for your report.'; }
   };
 
   // "Other" reveals a text box for where they heard about us.
@@ -207,18 +206,15 @@
 
     sending = true;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Reviewing your website…';
+    submitBtn.textContent = form.elements.website.value.trim() ? 'Reviewing your website…' : 'Starting…';
 
     var attr = attribution();
     var payload = {
-      full_name: form.elements.full_name.value.trim(),
-      email: form.elements.email.value.trim().toLowerCase(),
       company_name: form.elements.company_name.value.trim(),
       website: form.elements.website.value.trim(),
       currency: form.elements.currency.value,
       heard_from: form.elements.heard_from.value,
       heard_from_other: form.elements.heard_from.value === 'other' ? form.elements.heard_from_other.value.trim() : '',
-      consent: true,
       page_url: window.location.href.split('#')[0].slice(0, 300),
       referrer: attr.referrer, utm_source: attr.utm_source, utm_medium: attr.utm_medium,
       utm_campaign: attr.utm_campaign, utm_term: attr.utm_term,
@@ -231,8 +227,9 @@
         var d = r.data;
         if (r.status === 200 && d.ok && d.token) {
           state.token = d.token;
-          state.name = payload.full_name;
+          state.name = '';
           state.company = payload.company_name;
+          state.contacted = false;
           store(d.token);
           sending = false;
           submitBtn.disabled = false;
@@ -256,7 +253,6 @@
         track('gap_check_error', { stage: 'start', status: String(r.status), code: String(d.error || '') });
         var msg = {
           rate_limited: 'Too many tries from your network. Please wait a while, or' + HELP,
-          email_limit: 'This email address has already used the check three times today. Try again tomorrow, or' + HELP,
           disabled: 'The automation scoper is paused right now. <a href="/contact">Contact us</a> and we will run it with you.'
         }[d.error] || 'That did not go through, and nothing was lost on your side. Try again, or' + HELP;
         startFailed(msg);
@@ -624,15 +620,8 @@
       reportBox.appendChild(str);
     }
 
-    /* What is not in this report */
-    var next = el('section', 'gcr-next');
-    next.appendChild(el('h3', '', 'What this report does not include'));
-    next.appendChild(el('p', '', 'This report shows the gaps and what closing them is worth. It does not put the gaps in priority order, and it does not give a cost estimate for each opportunity.'));
-    next.appendChild(el('p', 'gcr-next-ask', 'Want those details? Contact us and we will take you through them.'));
-    var btns = el('div', 'btn-row');
-    btns.appendChild(ctaButton('Contact us', '/contact', 'btn-primary btn-large', 'contact'));
-    next.appendChild(btns);
-    reportBox.appendChild(next);
+    /* The ask: explore closing the gaps with us */
+    reportBox.appendChild(state.contacted ? contactThanks() : contactCard());
 
     var notes = el('div', 'gcr-notes');
     (report.notes || []).forEach(function (n) { notes.appendChild(el('p', '', n)); });
@@ -641,6 +630,147 @@
     again.addEventListener('click', restart);
     notes.appendChild(again);
     reportBox.appendChild(notes);
+  }
+
+
+  /* ---------- the ask at the end: leave your details to be contacted ---------- */
+
+  function contactThanks() {
+    var box = el('section', 'gcr-next gcr-next-done');
+    box.setAttribute('aria-live', 'polite');
+    box.appendChild(el('h3', '', 'Thanks. We will be in touch.'));
+    box.appendChild(el('p', '', 'Someone from SDFM Group will contact you within one working day to take you through these findings, the order we would tackle them in and what each would cost.'));
+    var btns = el('div', 'btn-row');
+    btns.appendChild(ctaButton('Message us on WhatsApp now', whatsappLink('Hi SDFM, I just finished the automation scoper for ' + (state.company || 'my business') + '.'), 'btn-secondary', 'whatsapp', true));
+    box.appendChild(btns);
+    return box;
+  }
+
+  function contactField(name, label, type, opts) {
+    opts = opts || {};
+    var wrap = el('div', 'gc-field' + (opts.full ? ' full' : ''));
+    var id = 'gcc-' + name;
+    var lab = el('label', '', label);
+    lab.htmlFor = id;
+    if (opts.optional) { lab.appendChild(document.createTextNode(' ')); lab.appendChild(el('span', 'gc-opt', '(optional)')); }
+    var input = type === 'textarea' ? el('textarea') : el('input');
+    if (type !== 'textarea') input.type = type;
+    else input.rows = 3;
+    input.id = id; input.name = name;
+    if (opts.autocomplete) input.autocomplete = opts.autocomplete;
+    if (opts.inputmode) input.inputMode = opts.inputmode;
+    if (opts.max) input.maxLength = opts.max;
+    if (opts.placeholder) input.placeholder = opts.placeholder;
+    var err = el('p', 'gc-error');
+    err.id = id + '-err'; err.hidden = true; err.setAttribute('data-error-for', name);
+    input.setAttribute('aria-describedby', err.id);
+    wrap.appendChild(lab); wrap.appendChild(input); wrap.appendChild(err);
+    return wrap;
+  }
+
+  function contactCard() {
+    var box = el('section', 'gcr-next gcr-contact');
+    box.appendChild(el('h3', '', 'Want to close these gaps?'));
+    box.appendChild(el('p', '', 'This report shows the gaps and what closing them is worth. It does not put them in priority order or price each one. If you would like to explore the solutions, leave your details and we will contact you to take you through them. No obligation.'));
+    var f = el('form', 'gc-form gcr-contact-form');
+    f.noValidate = true;
+    var grid = el('div', 'gc-grid');
+    grid.appendChild(contactField('full_name', 'Full name', 'text', { autocomplete: 'name', max: 120 }));
+    grid.appendChild(contactField('email', 'Work email', 'email', { autocomplete: 'email', inputmode: 'email', max: 254 }));
+    grid.appendChild(contactField('phone', 'Phone or WhatsApp', 'tel', { autocomplete: 'tel', inputmode: 'tel', max: 40, optional: true, placeholder: '+254 712 345 678' }));
+    grid.appendChild(contactField('role_title', 'Your role', 'text', { autocomplete: 'organization-title', max: 120, optional: true }));
+    grid.appendChild(contactField('note', 'Anything you want us to look at first?', 'textarea', { max: 1000, optional: true, full: true }));
+    var consentWrap = el('div', 'gc-field full');
+    var consentLabel = el('label', 'gc-consent');
+    var consent = el('input');
+    consent.type = 'checkbox'; consent.name = 'consent'; consent.id = 'gcc-consent';
+    var consentText = el('span');
+    consentText.appendChild(document.createTextNode('I agree that SDFM Group may contact me about this report, as set out in the '));
+    var pol = el('a', '', 'privacy policy');
+    pol.href = '/privacy-policy#ai-gap-check'; pol.target = '_blank'; pol.rel = 'noopener';
+    consentText.appendChild(pol);
+    consentText.appendChild(document.createTextNode('.'));
+    consentLabel.appendChild(consent); consentLabel.appendChild(consentText);
+    var consentErr = el('p', 'gc-error'); consentErr.hidden = true; consentErr.setAttribute('data-error-for', 'consent');
+    consentWrap.appendChild(consentLabel); consentWrap.appendChild(consentErr);
+    grid.appendChild(consentWrap);
+    f.appendChild(grid);
+    var btn = el('button', 'btn-primary btn-large gc-submit', 'Contact me about the solutions');
+    btn.type = 'submit';
+    btn.setAttribute('data-sdfm-cta', ''); btn.setAttribute('data-sdfm-label', 'gapcheck_report_contact');
+    f.appendChild(btn);
+    var alertBox = el('div', 'gc-alert'); alertBox.setAttribute('role', 'alert'); alertBox.hidden = true;
+    f.appendChild(alertBox);
+    box.appendChild(f);
+
+    var touched = false;
+    function fieldError(name, text) {
+      var msg = f.querySelector('[data-error-for="' + name + '"]');
+      if (msg) { msg.textContent = text || ''; msg.hidden = !text; }
+      var input = f.elements[name];
+      if (!input) return;
+      var w = input.closest('.gc-field');
+      if (w) w.classList.toggle('has-error', !!text);
+      if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    }
+    Array.prototype.forEach.call(f.elements, function (inp) {
+      if (!inp.name) return;
+      inp.addEventListener(inp.type === 'checkbox' ? 'change' : 'input', function () {
+        if (!touched) { touched = true; track('gap_check_contact_start'); }
+        fieldError(inp.name, ''); setAlert(alertBox, '');
+      });
+    });
+
+    var busy = false;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      setAlert(alertBox, '');
+      var v = {
+        full_name: f.elements.full_name.value.trim(),
+        email: f.elements.email.value.trim().toLowerCase(),
+        phone: f.elements.phone.value.trim(),
+        role_title: f.elements.role_title.value.trim(),
+        note: f.elements.note.value.trim(),
+        consent: f.elements.consent.checked
+      };
+      var errs = {};
+      if (v.full_name.length < 2) errs.full_name = 'Enter your full name.';
+      if (!EMAIL_RE.test(v.email)) errs.email = 'Enter your work email, like name@company.com';
+      if (v.phone && !/^\+?[\d\s().-]{7,20}$/.test(v.phone)) errs.phone = 'Enter a phone number with the country code, or leave it empty.';
+      if (!v.consent) errs.consent = 'Tick the box so we can contact you.';
+      var first = null;
+      ['full_name', 'email', 'phone', 'consent'].forEach(function (k) { fieldError(k, errs[k] || ''); if (errs[k] && !first) first = k; });
+      if (first) { f.elements[first].focus(); return; }
+
+      busy = true; btn.disabled = true; btn.textContent = 'Sending…';
+      var payload = { token: state.token };
+      Object.keys(v).forEach(function (k) { payload[k] = v[k]; });
+      api('contact', payload, 30000).then(function (r) {
+        busy = false; btn.disabled = false; btn.textContent = 'Contact me about the solutions';
+        var d = r.data;
+        if (r.status === 200 && d.ok) {
+          state.contacted = true;
+          track('gap_check_contact');
+          var thanks = contactThanks();
+          box.parentNode.replaceChild(thanks, box);
+          var h = thanks.querySelector('h3');
+          if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+          return;
+        }
+        if (r.status === 400 && d.fields) {
+          var firstField = null;
+          Object.keys(d.fields).forEach(function (k) { fieldError(k, d.fields[k]); if (!firstField && f.elements[k]) firstField = k; });
+          if (firstField) f.elements[firstField].focus();
+          return;
+        }
+        track('gap_check_error', { stage: 'contact', status: String(r.status), code: String(d.error || '') });
+        setAlert(alertBox, d.error === 'rate_limited'
+          ? 'Too many tries from your network. Wait a little, or' + HELP
+          : 'That did not go through. Try again, or' + HELP);
+      });
+    });
+    return box;
   }
 
   function loadScript(src) {
@@ -661,9 +791,9 @@
     btn.textContent = 'Preparing PDF…';
     var ready = window.SDFMGapPdf && (window.jspdf || window.jsPDF)
       ? Promise.resolve()
-      : loadScript('/js/vendor/jspdf.umd.min.js').then(function () { return loadScript('/js/gap-check-pdf.js?v=4'); });
+      : loadScript('/js/vendor/jspdf.umd.min.js').then(function () { return loadScript('/js/gap-check-pdf.js?v=5'); });
     ready.then(function () {
-      return window.SDFMGapPdf.download(state.report, { name: state.name });
+      return window.SDFMGapPdf.download(state.report, { name: state.name || state.company });
     }).then(function () {
       track('gap_check_pdf');
       api('event', { token: state.token, event: 'pdf_downloaded' }, 8000);
@@ -694,6 +824,7 @@
       if (r.status === 200 && d.ok) {
         state.name = (d.company && d.company.full_name) || '';
         state.company = (d.company && d.company.name) || '';
+        state.contacted = !!d.contacted;
         if (d.report) {
           state.report = d.report;
           renderReport(d.report);
@@ -714,14 +845,13 @@
 
   function restart() {
     store(null);
-    state.token = null; state.report = null; state.busy = false;
+    state.token = null; state.report = null; state.busy = false; state.contacted = false;
     resetChat();
     reportBox.textContent = '';
-    form.elements.consent.checked = false;
     renderedAt = Date.now();
     setAlert(formError, '');
     setStage('details');
-    form.elements.full_name.focus({ preventScroll: true });
+    form.elements.company_name.focus({ preventScroll: true });
   }
 
   setStage('details', true);

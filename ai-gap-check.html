@@ -76,7 +76,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css?v=8">
-  <link rel="stylesheet" href="/css/gap-check.css?v=5">
+  <link rel="stylesheet" href="/css/gap-check.css?v=6">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
   <link rel="icon" type="image/png" href="/assets/logo.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -162,7 +162,7 @@
           <p class="lead">Talk through how your business runs. In about ten minutes you get a written gap report and the projected return of closing the gaps. It is free, and you can keep the PDF.</p>
           <ul class="gc-facts" aria-label="What to expect">
             <li><span>10 min</span> conversation</li>
-            <li><span>Free</span> no card, no call</li>
+            <li><span>Free</span> no sign-up, no card</li>
             <li><span>PDF</span> report to keep</li>
           </ul>
         </div>
@@ -174,7 +174,7 @@
         <div class="gc" id="gc" data-stage="details">
 
           <ol class="gc-steps" aria-label="Progress">
-            <li data-step="details" aria-current="step"><span>1</span> Your details</li>
+            <li data-step="details" aria-current="step"><span>1</span> Your business</li>
             <li data-step="chat"><span>2</span> Conversation</li>
             <li data-step="report"><span>3</span> Your report</li>
           </ol>
@@ -183,28 +183,18 @@
           <div class="gc-stage gc-details" data-panel="details">
             <div class="gc-details-main">
             <h2 id="gc-title" class="gc-title">Start the Automation Scoper</h2>
-            <p class="gc-sub">We use your company website to ask better questions. Use your work email: your report is tied to it.</p>
+            <p class="gc-sub">No sign-up and no contact details needed. Tell us the business name and, if you like, the website: we read it to ask better questions.</p>
             <form class="gc-form" id="gc-form" action="#" method="post" novalidate>
               <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
               <div class="gc-grid">
                 <div class="gc-field">
-                  <label for="gc-full_name">Full name</label>
-                  <input id="gc-full_name" name="full_name" type="text" autocomplete="name" required aria-describedby="gc-full_name-err">
-                  <p class="gc-error" id="gc-full_name-err" data-error-for="full_name" hidden></p>
-                </div>
-                <div class="gc-field">
-                  <label for="gc-email">Work email</label>
-                  <input id="gc-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="gc-email-err">
-                  <p class="gc-error" id="gc-email-err" data-error-for="email" hidden></p>
-                </div>
-                <div class="gc-field">
-                  <label for="gc-company_name">Company name</label>
+                  <label for="gc-company_name">Business name</label>
                   <input id="gc-company_name" name="company_name" type="text" autocomplete="organization" required aria-describedby="gc-company_name-err">
                   <p class="gc-error" id="gc-company_name-err" data-error-for="company_name" hidden></p>
                 </div>
                 <div class="gc-field">
-                  <label for="gc-website">Company website</label>
-                  <input id="gc-website" name="website" type="text" autocomplete="url" inputmode="url" placeholder="www.yourcompany.com" required aria-describedby="gc-website-err">
+                  <label for="gc-website">Website <span class="gc-opt">(optional)</span></label>
+                  <input id="gc-website" name="website" type="text" autocomplete="url" inputmode="url" placeholder="www.yourcompany.com" aria-describedby="gc-website-err">
                   <p class="gc-error" id="gc-website-err" data-error-for="website" hidden></p>
                 </div>
                 <div class="gc-field full">
@@ -221,14 +211,10 @@
                   <label for="gc-heard_from_other">Where did you hear about us?</label>
                   <input id="gc-heard_from_other" name="heard_from_other" type="text" maxlength="120" autocomplete="off">
                 </div>
-                <div class="gc-field full">
-                  <label class="gc-consent"><input type="checkbox" name="consent" required aria-describedby="gc-consent-err"><span>I agree that SDFM Group may use my answers to build this report and contact me about it, as set out in the <a href="/privacy-policy#ai-gap-check" target="_blank" rel="noopener">privacy policy</a>.</span></label>
-                  <p class="gc-error" id="gc-consent-err" data-error-for="consent" hidden></p>
-                </div>
               </div>
               <button type="submit" class="btn-primary btn-large gc-submit" data-cta-path="gapcheck" data-sdfm-cta data-sdfm-label="gapcheck_start">Start the conversation<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               <div class="gc-alert" data-form-error role="alert" hidden></div>
-              <p class="gc-note">Please do not share passwords, ID numbers or your customers' personal details in the conversation.</p>
+              <p class="gc-note">Your answers are used only to build this report (<a href="/privacy-policy#ai-gap-check" target="_blank" rel="noopener">privacy policy</a>). Please do not share passwords, ID numbers or your customers' personal details in the conversation.</p>
             </form>
             </div>
             <aside class="gc-next-steps" aria-label="What happens next">
@@ -237,8 +223,9 @@
                 <li><strong>A short conversation.</strong> Around a dozen questions about how your business runs, one at a time.</li>
                 <li><strong>Your gap report.</strong> What we found, how each area scored, and the projected return.</li>
                 <li><strong>A PDF to keep.</strong> Share it with your team or partners.</li>
+                <li><strong>Your call.</strong> If you want help closing the gaps, leave your details at the end. Otherwise, nobody will contact you.</li>
               </ol>
-              <p class="gc-next-foot">Free. No card, no call needed.</p>
+              <p class="gc-next-foot">Free. No sign-up, no card, no call needed.</p>
             </aside>
           </div>
 
@@ -303,7 +290,7 @@
         </div>
         <div>
           <h2>What it does not include</h2>
-          <p>The free check does not put the gaps in priority order and does not give a cost estimate for each opportunity. To get them, <a href="/contact">contact us</a> and we will take you through the findings.</p>
+          <p>The free check does not put the gaps in priority order and does not give a cost estimate for each opportunity. If you want them, leave your details at the end of the report and we will take you through the findings.</p>
           <p class="gc-small">The figures are indicative. They are built from what you tell us and typical results for similar work, so treat them as a range to test, not a promise.</p>
         </div>
       </div>
@@ -408,7 +395,7 @@
   </div>
 
   <script src="/js/main.js?v=5"></script>
-  <script src="/js/gap-check.js?v=6"></script>
+  <script src="/js/gap-check.js?v=7"></script>
   <script src="/js/cookie-consent.js"></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
 .gc-field { min-width: 0; }
 .gc-field.full { grid-column: 1 / -1; }
 .gc-field > label:not(.gc-consent) { display: block; margin-bottom: 7px; font-size: 0.875rem; font-weight: 700; color: var(--fg); }
-.gc-field input[type="text"], .gc-field input[type="email"] {
+.gc-field input[type="text"], .gc-field input[type="email"], .gc-field input[type="tel"], .gc-field textarea {
   width: 100%; font: inherit; font-size: 1rem; color: var(--fg); background: var(--white);
   border: 1.5px solid var(--rule-strong); border-radius: 12px; padding: 12px 14px; min-height: 50px;
   transition: border-color var(--t), box-shadow var(--t);
@@ -80,7 +80,7 @@
 .gc-opt { margin-left: 4px; font-size: 0.8125rem; font-weight: 500; color: var(--fg-muted); }
 .gc-hint-text { margin: 7px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--fg-muted); }
 .gc-field input::placeholder { color: #8C857E; }
-.gc-field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(216, 42, 16, 0.16); }
+.gc-field input:focus, .gc-field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(216, 42, 16, 0.16); }
 .gc-field.has-error input { border-color: var(--red); }
 .gc-error { margin-top: 6px; font-size: 0.875rem; font-weight: 600; color: var(--red-text); }
 .gc-error[hidden] { display: none; }
@@ -295,3 +295,11 @@
   .gcr-stat-value { color: #B9240D; }
   .gcr-gap, .gcr-arearow { break-inside: avoid; }
 }
+
+/* --- The ask at the end of the report: leave details to be contacted --- */
+.gcr-contact .gcr-contact-form { margin-top: 18px; max-width: 760px; }
+.gcr-contact .gc-field textarea { width: 100%; min-height: 88px; resize: vertical; font: inherit; }
+.gcr-contact .gc-submit { margin-top: 18px; }
+.gcr-next-done { border-left-color: var(--green, #1f7a4d); }
+.gcr-next-done h3:focus { outline: none; }
+.gcr-next-done .btn-row { margin-top: 16px; }

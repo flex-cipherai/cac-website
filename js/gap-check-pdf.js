@@ -110,7 +110,7 @@
     doc.text(clean(report.company.name).slice(0, 44), MARGIN, 36);
     font('normal', 10); ink([207, 201, 195]);
     var dateStr = new Date(report.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    doc.text(clean('Gap report prepared for ' + who.name + '  |  ' + dateStr), MARGIN, 44);
+    doc.text(clean((who.name ? 'Gap report prepared for ' + who.name + '  |  ' : '') + dateStr), MARGIN, 44);
     y = 62;
 
     // ── Readiness ────────────────────────────────────────────────
