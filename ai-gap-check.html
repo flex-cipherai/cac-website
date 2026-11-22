@@ -76,7 +76,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css?v=8">
-  <link rel="stylesheet" href="/css/gap-check.css?v=7">
+  <link rel="stylesheet" href="/css/gap-check.css?v=8">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
   <link rel="icon" type="image/png" href="/assets/logo.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -192,15 +192,19 @@
                   <label class="gc-scope-card">
                     <input type="radio" name="review_type" value="general">
                     <span class="gc-scope-body">
+                      <span class="tab-label">General review · 8 areas</span>
                       <strong>The whole business</strong>
-                      <span>A broad check of every part of the business: sales, service, operations, finance, people, stock, data and tools. Best for finding where to focus. About 10 minutes.</span>
+                      <span class="gc-scope-desc">A broad check of sales, service, operations, finance, people, stock, data and tools. Best for finding where to focus.</span>
+                      <span class="gc-scope-meta">About 10 min</span>
                     </span>
                   </label>
                   <label class="gc-scope-card">
                     <input type="radio" name="review_type" value="department">
                     <span class="gc-scope-body">
-                      <strong>One department, in depth</strong>
-                      <span>Six focused topics in the department you choose, with deeper questions and more specific findings. Best when you already know where it hurts. About 12 minutes.</span>
+                      <span class="tab-label">In-depth review · 6 topics</span>
+                      <strong>One department</strong>
+                      <span class="gc-scope-desc">Deeper questions and more specific findings for the department you choose. Best when you already know where it hurts.</span>
+                      <span class="gc-scope-meta">About 12 min</span>
                     </span>
                   </label>
                 </div>
@@ -433,7 +437,7 @@
   </div>
 
   <script src="/js/main.js?v=5"></script>
-  <script src="/js/gap-check.js?v=8"></script>
+  <script src="/js/gap-check.js?v=9"></script>
   <script src="/js/cookie-consent.js"></script>
 </body>
 </html>

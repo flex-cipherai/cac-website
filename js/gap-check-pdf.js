@@ -175,7 +175,7 @@
         g.root_cause ? { t: 'Why it happens: ' + g.root_cause, s: 'normal', c: BODY } : null,
         g.impact ? { t: 'Impact: ' + g.impact, s: 'normal', c: BODY } : null,
         g.opportunity ? { t: 'Opportunity: ' + g.opportunity, s: 'normal', c: BODY } : null,
-        g.first_steps && g.first_steps.length ? { t: 'Start on this yourself:', s: 'bold', c: INK } : null
+        g.first_steps && g.first_steps.length ? { t: 'Start yourself:', s: 'bold', c: INK } : null
       ].concat((g.first_steps || []).map(function (st, n) { return { t: (n + 1) + '.  ' + st, s: 'normal', c: BODY, indent: 4 }; }))
         .concat(g.measure ? [{ t: 'Track: ' + g.measure, s: 'bold', c: INK }] : [])
         .filter(Boolean);

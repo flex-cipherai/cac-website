@@ -581,13 +581,13 @@
     actions.appendChild(pdf);
     head.appendChild(actions);
     reportBox.appendChild(head);
+    if (report.company.summary) reportBox.appendChild(el('p', 'gcr-company', report.company.summary));
     if (report.executive_summary) {
-      var exec = el('section', 'gcr-exec');
-      exec.appendChild(el('h3', 'gcr-exec-h', 'The short version'));
+      var exec = section('The short version');
+      exec.classList.add('gcr-exec');
       exec.appendChild(el('p', '', report.executive_summary));
       reportBox.appendChild(exec);
     }
-    if (report.company.summary) reportBox.appendChild(el('p', 'gcr-company', report.company.summary));
 
     /* Projected return */
     var roi = el('section', 'gcr-roi');
@@ -623,16 +623,16 @@
       if (g.root_cause) { dl.appendChild(el('dt', '', 'Why it happens')); dl.appendChild(el('dd', '', g.root_cause)); }
       if (g.impact) { dl.appendChild(el('dt', '', 'Impact')); dl.appendChild(el('dd', '', g.impact)); }
       if (g.opportunity) { dl.appendChild(el('dt', '', 'Opportunity')); dl.appendChild(el('dd', '', g.opportunity)); }
-      if (dl.children.length) card.appendChild(dl);
       if (g.first_steps && g.first_steps.length) {
-        var steps = el('div', 'gcr-steps');
-        steps.appendChild(el('p', 'gcr-steps-h', 'Start on this yourself'));
+        dl.appendChild(el('dt', '', 'Start yourself'));
+        var stepsDd = el('dd');
         var ol = el('ol');
         g.first_steps.forEach(function (st) { ol.appendChild(el('li', '', st)); });
-        steps.appendChild(ol);
-        card.appendChild(steps);
+        stepsDd.appendChild(ol);
+        dl.appendChild(stepsDd);
       }
-      if (g.measure) card.appendChild(el('p', 'gcr-measure', 'Track: ' + g.measure));
+      if (g.measure) { dl.appendChild(el('dt', '', 'Track')); dl.appendChild(el('dd', '', g.measure)); }
+      if (dl.children.length) card.appendChild(dl);
       var foot = el('div', 'gcr-gap-foot');
       if (g.roi && g.roi.quantified) {
         foot.appendChild(el('strong', '', money(g.roi.annual_low, cur) + ' to ' + money(g.roi.annual_high, cur) + ' a year'));
@@ -681,12 +681,14 @@
 
     if (report.risks && report.risks.length) {
       var risks = section('Risks worth knowing about');
+      var rl = el('ul', 'gcr-list');
       report.risks.forEach(function (rk) {
-        var item = el('div', 'gcr-risk');
-        item.appendChild(el('strong', '', rk.title));
-        item.appendChild(el('p', '', rk.detail));
-        risks.appendChild(item);
+        var li = el('li');
+        li.appendChild(el('strong', '', rk.title + '. '));
+        li.appendChild(document.createTextNode(rk.detail));
+        rl.appendChild(li);
       });
+      risks.appendChild(rl);
       reportBox.appendChild(risks);
     }
 
@@ -861,7 +863,7 @@
     btn.textContent = 'Preparing PDF…';
     var ready = window.SDFMGapPdf && (window.jspdf || window.jsPDF)
       ? Promise.resolve()
-      : loadScript('/js/vendor/jspdf.umd.min.js').then(function () { return loadScript('/js/gap-check-pdf.js?v=6'); });
+      : loadScript('/js/vendor/jspdf.umd.min.js').then(function () { return loadScript('/js/gap-check-pdf.js?v=7'); });
     ready.then(function () {
       return window.SDFMGapPdf.download(state.report, { name: state.name || state.company });
     }).then(function () {
