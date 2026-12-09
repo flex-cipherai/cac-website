@@ -48,7 +48,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Automation Scoper for Businesses | SDFM Group</title>
-  <meta name="description" content="Get a free gap report showing where AI and automation would help your business, with the projected return. About 10 minutes, with a PDF to keep.">
+  <meta name="description" content="Six quick questions show your three biggest automation gaps, the hours and money behind them, and a first step for each. Free, about two minutes, no sign-up.">
   <link rel="canonical" href="https://sdfmgroup.com/ai-gap-check">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#141211">
@@ -60,7 +60,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sdfmgroup.com/ai-gap-check">
   <meta property="og:title" content="Free Automation Scoper for Businesses | SDFM Group">
-  <meta property="og:description" content="Get a free gap report showing where AI and automation would help your business, with the projected return. About 10 minutes, with a PDF to keep.">
+  <meta property="og:description" content="Six quick questions show your three biggest automation gaps, the hours and money behind them, and a first step for each. Free, about two minutes, no sign-up.">
   <meta property="og:image" content="https://sdfmgroup.com/assets/og-background.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -69,14 +69,14 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Automation Scoper for Businesses | SDFM Group">
-  <meta name="twitter:description" content="Get a free gap report showing where AI and automation would help your business, with the projected return. About 10 minutes, with a PDF to keep.">
+  <meta name="twitter:description" content="Six quick questions show your three biggest automation gaps, the hours and money behind them, and a first step for each. Free, about two minutes, no sign-up.">
   <meta name="twitter:image" content="https://sdfmgroup.com/assets/og-background.webp">
   <meta name="twitter:image:alt" content="SDFM Group: AI and systems that transform businesses">
 
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=8">
-  <link rel="stylesheet" href="/css/gap-check.css?v=8">
+  <link rel="stylesheet" href="/css/styles.css?v=9">
+  <link rel="stylesheet" href="/css/gap-check.css?v=10">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
   <link rel="icon" type="image/png" href="/assets/logo.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -107,7 +107,7 @@
       "name": "SDFM Automation Scoper",
       "serviceType": "Free business automation assessment",
       "url": "https://sdfmgroup.com/ai-gap-check",
-      "description": "A free conversational assessment that finds where AI and systemization would help a business and projects the return of closing the gaps.",
+      "description": "A free six-question assessment that shows where AI and automation would help a business, the hours and money behind each gap, and a first step for each, with an optional full report.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "provider": { "@type": "Organization", "@id": "https://sdfmgroup.com/#organization", "name": "SDFM Group Limited", "url": "https://sdfmgroup.com/" }
     }
@@ -154,194 +154,100 @@
 
   <main id="main">
 
-    <section class="page-hero gc-hero theme-dark">
+    <section class="page-hero gc-hero theme-dark" aria-labelledby="gc-h1">
       <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Automation scoper</span></nav>
-        <div class="hero-in">
-          <h1 class="h1">Find where AI would help your business</h1>
-          <p class="lead">Review the whole business, or take one department in depth. In about ten minutes you get a written report: where time and money leak, why, the first steps you can take yourself, and the projected return of fixing it. Free, and the PDF is yours to keep.</p>
-          <ul class="gc-facts" aria-label="What to expect">
-            <li><span>10 min</span> conversation</li>
-            <li><span>Free</span> no sign-up, no card</li>
-            <li><span>PDF</span> report to keep</li>
-          </ul>
+        <div class="gc-intro">
+          <h1 id="gc-h1">Where is manual work costing your team time?</h1>
+          <p class="lead">Six quick taps show your three biggest gaps, the hours behind them and a first step for each. Free, about two minutes, no sign-up.</p>
         </div>
-      </div>
-    </section>
 
-    <section class="gc-wrap" id="start" aria-labelledby="gc-title">
-      <div class="container">
-        <div class="gc" id="gc" data-stage="details">
+        <div class="gc" id="gc" data-stage="quiz">
+          <noscript><p class="gc-noscript">The Automation Scoper needs JavaScript. You can <a href="/contact">contact us</a> instead and we will run it with you.</p></noscript>
 
-          <ol class="gc-steps" aria-label="Progress">
-            <li data-step="details" aria-current="step"><span>1</span> Your business</li>
-            <li data-step="chat"><span>2</span> Conversation</li>
-            <li data-step="report"><span>3</span> Your report</li>
-          </ol>
-
-          <!-- Stage 1: details -->
-          <div class="gc-stage gc-details" data-panel="details">
-            <div class="gc-details-main">
-            <h2 id="gc-title" class="gc-title">Start the Automation Scoper</h2>
-            <p class="gc-sub">No sign-up and no contact details needed. Choose what to review, then tell us the business name and, if you like, the website: we read it to ask better questions.</p>
-            <form class="gc-form" id="gc-form" action="#" method="post" novalidate>
-              <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
-              <fieldset class="gc-scope" id="gc-scope">
-                <legend>What would you like reviewed?</legend>
-                <div class="gc-scope-options" role="radiogroup" aria-label="What would you like reviewed?" aria-describedby="gc-review_type-err">
-                  <label class="gc-scope-card">
-                    <input type="radio" name="review_type" value="general">
-                    <span class="gc-scope-body">
-                      <span class="tab-label">General review · 8 areas</span>
-                      <strong>The whole business</strong>
-                      <span class="gc-scope-desc">A broad check of sales, service, operations, finance, people, stock, data and tools. Best for finding where to focus.</span>
-                      <span class="gc-scope-meta">About 10 min</span>
-                    </span>
-                  </label>
-                  <label class="gc-scope-card">
-                    <input type="radio" name="review_type" value="department">
-                    <span class="gc-scope-body">
-                      <span class="tab-label">In-depth review · 6 topics</span>
-                      <strong>One department</strong>
-                      <span class="gc-scope-desc">Deeper questions and more specific findings for the department you choose. Best when you already know where it hurts.</span>
-                      <span class="gc-scope-meta">About 12 min</span>
-                    </span>
-                  </label>
-                </div>
-                <p class="gc-error" id="gc-review_type-err" data-error-for="review_type" hidden></p>
-                <div class="gc-field gc-dept" id="gc-dept-field" hidden>
-                  <label for="gc-department">Which department?</label>
-                  <select id="gc-department" name="department" aria-describedby="gc-department-hint gc-department-err">
-                    <option value="">Choose a department</option>
-                    <option value="sales" data-blurb="Lead sources, first response, follow-up, quotes, closing and repeat business.">Sales and lead handling</option>
-                    <option value="marketing" data-blurb="Audience, content, campaigns, turning attention into enquiries, measurement and reviews.">Marketing and content</option>
-                    <option value="customer_service" data-blurb="Channels and volume, repeated questions, response times, issue tracking, knowledge and feedback.">Customer service and support</option>
-                    <option value="operations" data-blurb="Order intake, scheduling, doing the work, quality and rework, job status and procedures.">Operations and delivery</option>
-                    <option value="finance" data-blurb="Invoicing, collections, reconciliation, expenses, payroll and tax, and financial reporting.">Finance and administration</option>
-                    <option value="people_admin" data-blurb="Recruitment, onboarding, attendance and leave, staff records, performance and internal communication.">People and HR</option>
-                    <option value="inventory" data-blurb="Stock records, reordering, suppliers, receiving, losses and assets.">Inventory and procurement</option>
-                    <option value="data_reporting" data-blurb="Where data lives, reports, decision-making, systems, security and AI readiness.">Data, reporting and IT</option>
-                  </select>
-                  <p class="gc-hint-text" id="gc-department-hint">We will cover six topics in the department you pick.</p>
-                  <p class="gc-error" id="gc-department-err" data-error-for="department" hidden></p>
-                </div>
-              </fieldset>
-              <div class="gc-grid">
-                <div class="gc-field">
-                  <label for="gc-company_name">Business name</label>
-                  <input id="gc-company_name" name="company_name" type="text" autocomplete="organization" required aria-describedby="gc-company_name-err">
-                  <p class="gc-error" id="gc-company_name-err" data-error-for="company_name" hidden></p>
-                </div>
-                <div class="gc-field">
-                  <label for="gc-website">Website <span class="gc-opt">(optional)</span></label>
-                  <input id="gc-website" name="website" type="text" autocomplete="url" inputmode="url" placeholder="www.yourcompany.com" aria-describedby="gc-website-err">
-                  <p class="gc-error" id="gc-website-err" data-error-for="website" hidden></p>
-                </div>
-                <div class="gc-field full">
-                  <label for="gc-currency">Report currency</label>
-                  <select id="gc-currency" name="currency" required aria-describedby="gc-currency-hint gc-currency-err"><option value="">Choose a currency</option><option value="USD">US dollar (USD)</option><option value="EUR">Euro (EUR)</option><option value="GBP">British pound (GBP)</option><option value="KES">Kenyan shilling (KES)</option><option value="AED">UAE dirham (AED)</option><option value="CAD">Canadian dollar (CAD)</option><option value="AUD">Australian dollar (AUD)</option><option value="ZAR">South African rand (ZAR)</option><option value="INR">Indian rupee (INR)</option><option value="NGN">Nigerian naira (NGN)</option></select>
-                  <p class="gc-hint-text" id="gc-currency-hint">Money figures in the conversation and your report will use this currency.</p>
-                  <p class="gc-error" id="gc-currency-err" data-error-for="currency" hidden></p>
-                </div>
-                <div class="gc-field">
-                  <label for="gc-heard_from">How did you hear about us? <span class="gc-opt">(optional)</span></label>
-                  <select id="gc-heard_from" name="heard_from"><option value="">Choose one</option><option value="linkedin">LinkedIn</option><option value="instagram">Instagram</option><option value="other">Other</option></select>
-                </div>
-                <div class="gc-field" id="gc-heard-other" hidden>
-                  <label for="gc-heard_from_other">Where did you hear about us?</label>
-                  <input id="gc-heard_from_other" name="heard_from_other" type="text" maxlength="120" autocomplete="off">
-                </div>
-              </div>
-              <button type="submit" class="btn-primary btn-large gc-submit" data-cta-path="gapcheck" data-sdfm-cta data-sdfm-label="gapcheck_start">Start the conversation<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-              <div class="gc-alert" data-form-error role="alert" hidden></div>
-              <p class="gc-note">Your answers are used only to build this report (<a href="/privacy-policy#ai-gap-check" target="_blank" rel="noopener">privacy policy</a>). Please do not share passwords, ID numbers or your customers' personal details in the conversation.</p>
-            </form>
+          <!-- Quick questions: filled by js/gap-check.js -->
+          <div class="gc-stage gc-quiz" data-panel="quiz">
+            <div class="gc-quiz-top">
+              <button type="button" class="gc-back" id="gc-back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+              <p class="gc-count" id="gc-count" aria-live="polite">Question 1 of 6</p>
             </div>
-            <aside class="gc-next-steps" aria-label="What happens next">
-              <p class="gc-next-title">What happens next</p>
-              <ol>
-                <li><strong>A short conversation.</strong> Around a dozen questions, one at a time, about the whole business or the department you chose.</li>
-                <li><strong>Your gap report.</strong> Each gap with its root cause, first steps you can take yourself, a number to track, and the projected return.</li>
-                <li><strong>A PDF to keep.</strong> Share it with your team or partners.</li>
-                <li><strong>Your call.</strong> If you want help closing the gaps, leave your details at the end. Otherwise, nobody will contact you.</li>
-              </ol>
-              <p class="gc-next-foot">Free. No sign-up, no card, no call needed.</p>
-            </aside>
+            <div class="gc-progress" aria-hidden="true"><span id="gc-progress-fill"></span></div>
+            <div class="gc-q" id="gc-q"></div>
+            <div class="gc-alert" id="gc-quiz-error" role="alert" hidden></div>
           </div>
 
-          <!-- Stage 2: conversation -->
+          <!-- Snapshot and full report -->
+          <div class="gc-stage" data-panel="results" hidden>
+            <div class="gc-tabs" id="gc-tabs" role="tablist" aria-label="Your results" hidden>
+              <button type="button" role="tab" id="gc-tab-snapshot" aria-controls="gc-snapshot" aria-selected="true">Snapshot</button>
+              <button type="button" role="tab" id="gc-tab-report" aria-controls="gc-report" aria-selected="false">Full report</button>
+            </div>
+            <div id="gc-snapshot" role="tabpanel" aria-labelledby="gc-tab-snapshot"></div>
+            <div id="gc-report" role="tabpanel" aria-labelledby="gc-tab-report" hidden></div>
+            <div id="gc-next"></div>
+          </div>
+
+          <!-- Going deeper: a short conversation -->
           <div class="gc-stage" data-panel="chat" hidden>
-            <div class="gc-chat-layout">
-              <div class="gc-chat">
-                <div class="gc-log" id="gc-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
-                <div class="gc-suggest" id="gc-suggest" hidden></div>
-                <div class="gc-ready" id="gc-ready" hidden>
-                  <p><strong>That is enough for a solid report.</strong> You can send one more answer, or build your report now.</p>
-                </div>
-                <form class="gc-compose" id="gc-compose" action="#" novalidate>
-                  <label for="gc-input" class="visually-hidden">Your answer</label>
-                  <textarea id="gc-input" rows="1" maxlength="1500" placeholder="Type your answer…" autocomplete="off"></textarea>
-                  <button type="submit" class="gc-send" id="gc-send" aria-label="Send answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-                </form>
-                <div class="gc-alert" id="gc-chat-error" role="alert" hidden></div>
-                <div class="gc-chat-foot">
-                  <p class="gc-hint">Enter to send, Shift+Enter for a new line.</p>
-                  <button type="button" class="gc-finish" id="gc-finish" disabled>Build my report</button>
-                </div>
+            <div class="gc-chat-head">
+              <button type="button" class="gc-back" id="gc-chat-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to my snapshot</button>
+              <p class="gc-count" id="gc-chat-count">A few questions on your top area</p>
+            </div>
+            <div class="gc-progress" aria-hidden="true"><span id="gc-chat-fill"></span></div>
+            <div class="gc-chat">
+              <div class="gc-log" id="gc-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+              <div class="gc-suggest" id="gc-suggest" hidden></div>
+              <form class="gc-compose" id="gc-compose" action="#" novalidate>
+                <label for="gc-input" class="visually-hidden">Your answer</label>
+                <textarea id="gc-input" rows="1" maxlength="1500" placeholder="Or type your own answer…" autocomplete="off"></textarea>
+                <button type="submit" class="gc-send" id="gc-send" aria-label="Send answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </form>
+              <div class="gc-alert" id="gc-chat-error" role="alert" hidden></div>
+              <div class="gc-chat-foot">
+                <p class="gc-hint" id="gc-chat-hint">Your full report unlocks after a few answers.</p>
+                <button type="button" class="gc-finish" id="gc-finish" disabled>Build my full report</button>
               </div>
-
-              <aside class="gc-rail" aria-label="Areas covered so far">
-                <p class="gc-rail-title"><span id="gc-covered">0</span> of <span id="gc-total">8</span> <span id="gc-unit">areas</span> covered</p>
-                <div class="gc-meter" aria-hidden="true"><span id="gc-meter-fill"></span></div>
-                <ol class="gc-areas" id="gc-areas"></ol>
-                <p class="gc-rail-note" id="gc-rail-note">Your report unlocks after a few more answers.</p>
-              </aside>
             </div>
           </div>
 
-          <!-- Stage 2b: building the report -->
+          <!-- Working -->
           <div class="gc-stage gc-working" data-panel="working" hidden>
             <div class="gc-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
-            <h2 class="gc-title" id="gc-working-title" tabindex="-1">Building your report</h2>
-            <p class="gc-sub" id="gc-working-line" aria-live="polite">Reading back through your answers…</p>
+            <h2 class="gc-title" id="gc-working-title" tabindex="-1">Working out your snapshot</h2>
+            <p class="gc-sub" id="gc-working-line" aria-live="polite">Matching your answers to the gaps we see most often…</p>
             <div class="gc-alert" id="gc-working-error" role="alert" hidden></div>
             <button type="button" class="btn-primary" id="gc-retry" hidden>Try again</button>
           </div>
-
-          <!-- Stage 3: report (filled by js/gap-check.js) -->
-          <div class="gc-stage" data-panel="report" hidden>
-            <div id="gc-report"></div>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <section class="gc-info">
+    <section class="gc-info" aria-labelledby="gc-how">
       <div class="container gc-info-grid">
+        <div>
+          <h2 id="gc-how">How it works</h2>
+          <ol class="gc-how">
+            <li><strong>Six quick taps.</strong> Where time goes, team size, how requests arrive, the tools you use and how you track work.</li>
+            <li><strong>Your snapshot, straight away.</strong> A readiness score, your three biggest gaps, the hours and money behind them, and a first step for each.</li>
+            <li><strong>A full report, if you want it.</strong> About five more questions on your top area give you a written report with root causes, first steps and a PDF.</li>
+            <li><strong>Your call after that.</strong> Email yourself the results, or ask us to cost and order the fixes. Nobody contacts you unless you ask.</li>
+          </ol>
+        </div>
         <div>
           <h2>What you get</h2>
           <ul class="checks">
-            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>A short summary of the overall picture, written for a busy owner.</span></li>
-            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Each gap in plain English: what happens today, why it happens, and what it costs you.</span></li>
-            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>First steps you can take yourself in the next 30 days, with the tools and people you already have.</span></li>
-            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>The number to track for each gap, and what a well-run business does in each area.</span></li>
-            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Risks worth knowing about, a readiness score, and the projected yearly value of closing the gaps.</span></li>
-            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>A PDF you can share with your team.</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Your three biggest gaps in plain English, from your own answers.</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>The hours a week and the money a year behind them, with the sum shown.</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>A first step for each gap that you can take this month with what you already have.</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>A full written report and PDF for your top area, if you answer a few more questions.</span></li>
           </ul>
-        </div>
-        <div>
-          <h2>What it does not include</h2>
-          <p>The free report does not put the gaps in priority order and does not price each one. If you would like to explore solutions, leave your details at the end of the report and we will contact you. There is no call to book, and nobody contacts you unless you ask.</p>
-          <p class="gc-small">The figures are indicative. They are built from what you tell us and typical results for similar work, so treat them as a range to test, not a promise.</p>
+          <p class="gc-small">Figures are estimates from your answers and typical results for similar businesses: a range to test, not a promise. Your answers are used only for your results (<a href="/privacy-policy#ai-gap-check">privacy policy</a>).</p>
         </div>
       </div>
     </section>
 
-
     <section class="other-ways" aria-labelledby="see-first-h">
       <div class="container">
-        <h2 id="see-first-h">See it before you start</h2>
+        <h2 id="see-first-h">See examples first</h2>
         <div class="ways">
           <a class="card way" href="/sample-report" data-sdfm-cta data-sdfm-label="scoper_sample_report">
             <span class="tab-label">Sample report</span>
@@ -352,24 +258,6 @@
             <span class="tab-label">Illustrative examples</span>
             <h3>See what closing a gap looks like, in hours and cost</h3>
             <span class="go">See the case examples<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="other-ways" aria-labelledby="other-ways-h">
-      <div class="container">
-        <h2 id="other-ways-h">Other ways to work with us</h2>
-        <div class="ways">
-          <a class="card way" href="/industry-solutions">
-            <span class="tab-label">Expertise gap</span>
-            <h3>I need a system built for my industry</h3>
-            <span class="go">See industry solutions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="card way" href="/custom-builds">
-            <span class="tab-label">Implementation gap</span>
-            <h3>My workflow is too specific for ready-made tools</h3>
-            <span class="go">Explore custom builds<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
           <a class="card way" href="/contact">
             <span class="tab-label">Talk to us</span>
@@ -437,7 +325,7 @@
   </div>
 
   <script src="/js/main.js?v=5"></script>
-  <script src="/js/gap-check.js?v=9"></script>
+  <script src="/js/gap-check.js?v=10"></script>
   <script src="/js/cookie-consent.js"></script>
 </body>
 </html>
