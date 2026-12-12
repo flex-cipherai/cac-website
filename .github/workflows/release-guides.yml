@@ -1,0 +1,41 @@
+name: Release scheduled guides
+
+# Every morning at 09:00 Nairobi time, publish any guide whose "publish" date
+# has arrived: render it, link it from the hub, pillar, service pages, sitemap
+# and llms.txt, then commit. Netlify deploys the commit like any other push.
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-guides
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build and release due guides
+        run: node scripts/guides.mjs
+
+      - name: Commit and push if anything changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing due today."
+            exit 0
+          fi
+          git config user.name "sdfm-guides-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Guides: scheduled release $(TZ=Africa/Nairobi date +%F)"
+          git push

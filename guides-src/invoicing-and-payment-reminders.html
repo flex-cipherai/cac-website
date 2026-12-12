@@ -1,0 +1,92 @@
+<!--
+{
+  "kind": "article",
+  "order": 4,
+  "publish": "2026-12-22",
+  "keyword": "automate invoicing and payment reminders",
+  "title": "How to Automate Invoicing and Payment Reminders | SDFM",
+  "h1": "How to automate invoicing and payment reminders",
+  "short": "Automating invoicing and payment reminders",
+  "summary": "Timesheet nudges, invoices drafted from logged time, a reminder sequence that starts before the due date, and how to measure days to get paid.",
+  "description": "Automate month-end: timesheet nudges, invoices drafted from logged time and a polite reminder sequence that stops when clients pay. Includes a schedule.",
+  "lead": "To automate invoicing and payment reminders, connect time tracking to your accounting tool so invoices are drafted from logged time, nudge staff automatically until their timesheets are in, and run a staged reminder sequence that starts before the due date and becomes firmer after it. A person still checks each invoice and handles disputes, but the chasing runs itself and stops the moment a client pays.",
+  "related": ["sample-report", "industry-solutions", "custom-builds"],
+  "relatedGuides": ["automation-roi", "client-onboarding-automation"],
+  "takeaways": [
+    "Month-end time goes on four things: chasing timesheets, building invoices, checking them and chasing payment. All four can be largely automated.",
+    "Invoices drafted from logged time, retainers and milestones remove most of the spreadsheet work. A person still reviews before sending.",
+    "Start reminders before the due date, keep them friendly, and make sure they stop automatically when a payment lands.",
+    "Keep disputes, payment plans and key accounts with a person. Track days sales outstanding before and after."
+  ],
+  "faq": [
+    {"q": "Are automated payment reminders rude to clients?", "a": "Not when they are friendly, accurate and well timed. Most clients prefer a polite reminder with a payment link to an awkward call later. The most common way they go wrong is being sent after the client has already paid, which is why reminders must stop automatically when payment is recorded."},
+    {"q": "Which tools can send payment reminders automatically?", "a": "Most accounting tools have them built in, including Xero, QuickBooks and Zoho Books. You set the schedule and wording once. Time-tracking tools such as Harvest and Toggl can send timesheet reminders. Connecting the two is where most firms need some setup."},
+    {"q": "What is days sales outstanding (DSO)?", "a": "DSO is the average number of days it takes to collect payment after invoicing. A common formula is accounts receivable divided by revenue for the period, multiplied by the days in the period. If you invoice on 30-day terms and your DSO is 52, clients are paying about three weeks late on average."},
+    {"q": "Should we charge late payment fees?", "a": "That is a commercial decision. If your terms allow it, an automated reminder can mention the fee, but applying it is best left to a person who knows the client relationship."}
+  ],
+  "sources": [
+    {"label": "Xero, Small Business Insights: late payment data", "url": "https://blog.xero.com/data-insights/small-business-insights-data-late-payment-results/"}
+  ]
+}
+-->
+<h2 id="month-end">Where month-end time actually goes</h2>
+<p>Ask an operations lead in a service firm how month-end goes and you will usually hear the same story. Timesheets come in late, so someone spends days chasing them. Invoices are built in a spreadsheet from those timesheets, then copied into the accounting tool. Someone checks them, fixes the client's purchase order number and sends them. Then, weeks later, someone notices which ones are overdue and starts writing reminder emails.</p>
+<p>In our <a href="/sample-report">sample report</a>, two finance and operations staff at a 28-person consultancy spent about three days at every month-end on this, roughly 48 staff hours a month. Clients paid in 52 days on average against 30-day terms. That firm is not unusual. Xero's small business data for mid-2026 shows US small businesses waiting about 29 days on average to be paid, with payments arriving more than eight days after the due date.</p>
+
+<h2 id="timesheets">Step 1: Get timesheets in on time without chasing</h2>
+<p>Invoices can only be as fast as the time data behind them. Automate the nudges:</p>
+<ul>
+  <li>A short reminder at the end of each day or week to anyone who has not logged their hours.</li>
+  <li>A summary to each team lead listing who is missing, a day before the cut-off.</li>
+  <li>A lock date after which time cannot be changed without approval, so invoices do not shift after they are drafted.</li>
+</ul>
+<p>Weekly logging beats monthly. People remember what they did on Tuesday, not three weeks ago, and errors fall.</p>
+
+<h2 id="drafts">Step 2: Draft invoices from logged time</h2>
+<p>Connect time tracking to your accounting tool so invoices are drafted rather than built. Set it up per billing model:</p>
+<div class="g-table-wrap">
+<table class="g-table">
+  <thead><tr><th scope="col">Billing model</th><th scope="col">How to automate the draft</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Time and materials</th><td>Draft from approved hours at each person's rate, grouped by project, with expenses attached</td></tr>
+    <tr><th scope="row">Monthly retainer</th><td>Recurring invoice on a fixed date, with any over-retainer hours added as a separate line</td></tr>
+    <tr><th scope="row">Fixed fee by milestone</th><td>Invoice drafted when a milestone is marked complete in the project tool</td></tr>
+    <tr><th scope="row">Deposits</th><td>Invoice created automatically when a proposal or contract is signed</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Store each client's billing details once: the contact to invoice, purchase order number, currency and any portal they require. That removes most of the corrections that delay sending.</p>
+
+<h2 id="review">Step 3: Keep a quick human review</h2>
+<p>Drafts go to a review queue rather than straight to clients. The reviewer checks for unusual hours, write-offs and anything the client will query, then approves in a click. This keeps judgement where it belongs and takes minutes, not days.</p>
+
+<h2 id="send">Step 4: Make paying easy</h2>
+<p>Send invoices with a payment link and every method your clients use: card, bank transfer and, where relevant, mobile money. Every extra step between reading the invoice and paying it adds days.</p>
+
+<h2 id="reminders">Step 5: Run a staged reminder sequence</h2>
+<p>A good sequence starts before the invoice is due and becomes gradually firmer. A typical schedule for 30-day terms:</p>
+<div class="g-table-wrap">
+<table class="g-table">
+  <thead><tr><th scope="col">When</th><th scope="col">Message</th><th scope="col">Sent by</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">3 days before due</th><td>Friendly heads-up with the invoice and payment link</td><td>Automatic</td></tr>
+    <tr><th scope="row">Due date</th><td>Short note that payment is due today</td><td>Automatic</td></tr>
+    <tr><th scope="row">3 days overdue</th><td>Polite reminder, asking them to tell you if anything is holding payment up</td><td>Automatic</td></tr>
+    <tr><th scope="row">10 days overdue</th><td>Firmer reminder that mentions your terms</td><td>Automatic</td></tr>
+    <tr><th scope="row">21 days overdue</th><td>Phone call from the account owner</td><td>Person, prompted by a task</td></tr>
+    <tr><th scope="row">30 days overdue</th><td>Decision on next steps, such as pausing work or agreeing a payment plan</td><td>Person</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The rule that matters most: reminders must stop as soon as a payment is recorded. Connect bank feeds or payment notifications to the accounting tool so this happens automatically. A reminder sent after a client has paid does more damage than no reminder at all.</p>
+
+<h2 id="keep-human">What to keep human</h2>
+<ul>
+  <li><strong>Disputes and queries.</strong> If a client replies with a question, pause the sequence and hand it to a person.</li>
+  <li><strong>Key accounts.</strong> For your largest clients, you may want the account owner to send even the first reminder personally.</li>
+  <li><strong>Payment plans and write-offs.</strong> These are commercial decisions, not automation steps.</li>
+</ul>
+
+<h2 id="measure">Measure days to get paid</h2>
+<p>Track two numbers before and after: staff hours spent on month-end billing, and days sales outstanding (DSO), the average number of days it takes to collect payment. Cash tied up in late payments is easy to underestimate. At USD 3 million of annual revenue, clients paying 22 days late on average means about USD 180,000 is sitting in their accounts rather than yours at any time.</p>
+<p>To put a value on the change, including the value of faster cash, use our guide to [[automation-roi|calculating automation ROI]]. Its worked example uses this exact gap.</p>

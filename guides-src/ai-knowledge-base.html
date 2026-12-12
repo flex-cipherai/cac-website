@@ -1,0 +1,92 @@
+<!--
+{
+  "kind": "article",
+  "order": 7,
+  "publish": "2027-01-12",
+  "keyword": "AI knowledge base for small business",
+  "title": "AI Knowledge Base: Stop Your Team Searching for Files",
+  "h1": "An AI knowledge base: stop your team searching for files",
+  "short": "An AI knowledge base for your team",
+  "summary": "How AI search over your own documents works, what to put in and keep out, how to handle permissions and accuracy, and how to roll it out.",
+  "description": "Let your team ask questions and get answers from your own documents, with sources. How an AI knowledge base works, what to include and how to roll it out.",
+  "lead": "An AI knowledge base lets your team ask questions in plain language and get answers drawn from your own documents, with a link to the source, instead of hunting through shared drives or interrupting colleagues. It works by indexing your files, finding the passages that match a question and having an AI model write a short answer from them. Clean, current documents and correct access permissions matter more than which tool you pick.",
+  "related": ["sample-report", "custom-builds"],
+  "relatedGuides": ["proposal-automation", "custom-software-vs-off-the-shelf"],
+  "takeaways": [
+    "Searching for information is one of the largest hidden costs in knowledge work.",
+    "An AI knowledge base finds the relevant passages in your documents and writes an answer from them, citing its sources.",
+    "Answers must respect permissions: nobody should see content through the AI that they could not open themselves.",
+    "Tidy the source documents first, start with one team, and check answers against a list of real questions."
+  ],
+  "faq": [
+    {"q": "Is it safe to put client documents into an AI tool?", "a": "It can be, with the right setup. Use a business plan whose terms say your data is not used to train the provider's models, keep the tool inside your existing permissions, and leave out documents you are not allowed to process this way under your client contracts or data protection rules."},
+    {"q": "Should we use Microsoft Copilot or Google Gemini instead of a custom tool?", "a": "If your documents already live in Microsoft 365 or Google Workspace and their built-in AI covers your questions well, start there. A custom knowledge base makes sense when knowledge is spread across several systems, when you need tighter control over sources and answers, or when you want it built into your own workflow."},
+    {"q": "How accurate are AI knowledge base answers?", "a": "Accuracy depends mostly on the documents. Current, well-organised sources give good answers. Out-of-date or contradictory files give confident but wrong ones. Always show the source with each answer, and set the system to say it does not know rather than guess."},
+    {"q": "How long does it take to set one up?", "a": "A first version for one team can be running in a few weeks. Most of the time goes on choosing and tidying the documents, not on the technology."}
+  ],
+  "sources": [
+    {"label": "McKinsey Global Institute, The social economy: unlocking value and productivity through social technologies (2012)", "url": "https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-social-economy"}
+  ]
+}
+-->
+<h2 id="cost">The hidden cost of searching</h2>
+<p>Every service firm builds up valuable knowledge: past proposals, methods, templates, research, client deliverables and the know-how of senior people. Most of it is scattered across shared drives, inboxes and chat threads. Finding it means searching file names, asking a colleague or giving up and starting again.</p>
+<p>The McKinsey Global Institute estimated that the average interaction worker spends nearly 20 percent of the working week looking for internal information or tracking down colleagues who can help. It also estimated that a searchable record of knowledge could cut the time spent searching for company information by as much as 35 percent. The research is from 2012, before modern AI search, but the problem it describes is familiar to every firm we speak to.</p>
+<p>In our <a href="/sample-report">sample report</a>, staff at a 28-person consultancy each spent about two hours a week searching for materials or recreating work that already existed. Across the firm, that was the largest single gap the scoper found, at around 25 hours a week.</p>
+
+<h2 id="how-it-works">How an AI knowledge base works</h2>
+<p>Most AI knowledge bases use a method called retrieval-augmented generation. In plain terms, it works in three steps:</p>
+<ol>
+  <li><strong>Index.</strong> Your documents are split into passages and stored in a way that can be searched by meaning, not just by keywords.</li>
+  <li><strong>Retrieve.</strong> When someone asks a question, the system finds the passages most relevant to it.</li>
+  <li><strong>Answer.</strong> An AI model writes a short answer using only those passages, and links to the documents it used.</li>
+</ol>
+<p>So when someone asks "what did we charge for a brand audit for a manufacturing client last year?", the answer comes from your own proposals, with links to check, rather than from the AI's general knowledge.</p>
+
+<h2 id="what-to-include">What to put in, and what to keep out</h2>
+<div class="g-table-wrap">
+<table class="g-table">
+  <thead><tr><th scope="col">Good to include</th><th scope="col">Keep out, or restrict tightly</th></tr></thead>
+  <tbody>
+    <tr><td>Approved proposals and case studies</td><td>HR files and personal data about staff</td></tr>
+    <tr><td>Methods, playbooks and standard operating procedures</td><td>Client material your contracts do not let you process this way</td></tr>
+    <tr><td>Templates and example deliverables</td><td>Drafts and outdated versions that contradict current policy</td></tr>
+    <tr><td>Internal policies and FAQs</td><td>Passwords, keys and financial account details</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="permissions">Get permissions right</h2>
+<p>The most important rule is that the AI must not become a way around your access controls. If a junior consultant cannot open the partners' folder, they should not be able to get its contents by asking the AI. Good tools apply the same permissions as the source system. Check this before rollout by asking test questions from accounts with different levels of access.</p>
+
+<h2 id="prepare">Prepare the documents first</h2>
+<p>An AI knowledge base gives confident answers from whatever it is given. If the drive holds five versions of the pricing policy, it may quote the wrong one. Before indexing:</p>
+<ul>
+  <li>Pick one current version of each key document and archive the rest.</li>
+  <li>Give documents clear titles and dates.</li>
+  <li>Name an owner for each important area who keeps it up to date.</li>
+</ul>
+<p>This tidy-up is most of the work, and it pays off even for people who never use the AI.</p>
+
+<h2 id="options">Your options</h2>
+<ul>
+  <li><strong>Built-in AI in your workspace.</strong> Microsoft 365 Copilot and Gemini in Google Workspace can answer questions from documents stored there. This is the quickest start if your knowledge lives in one place.</li>
+  <li><strong>A dedicated knowledge tool.</strong> These connect several sources, such as drives, wikis and chat, and add answer controls and analytics.</li>
+  <li><strong>A custom build.</strong> Worth it when knowledge is spread across specialist systems, or when you want answers built into your own tools, such as a proposal assistant inside your CRM. See [[custom-software-vs-off-the-shelf|custom software vs off-the-shelf]] for how to decide.</li>
+</ul>
+
+<h2 id="accuracy">Keep answers trustworthy</h2>
+<ul>
+  <li>Show the source document with every answer, so people can check.</li>
+  <li>Set the system to say "I could not find that" rather than guess.</li>
+  <li>Let users flag wrong answers, and have the document owner fix the source.</li>
+</ul>
+
+<h2 id="rollout">Roll it out in four steps</h2>
+<ol>
+  <li><strong>Choose one team</strong> with a clear pain, often sales or delivery.</li>
+  <li><strong>Collect 50 real questions</strong> they asked colleagues in the last month.</li>
+  <li><strong>Tidy and index</strong> the documents that answer them.</li>
+  <li><strong>Test the 50 questions,</strong> fix the gaps, then open it to the team and measure how often it is used and how often answers are flagged.</li>
+</ol>
+<p>The same library that answers questions can also feed [[proposal-automation|proposal drafting]], which is often the next step.</p>

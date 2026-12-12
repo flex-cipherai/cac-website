@@ -4,11 +4,20 @@
 
 ## Services
 
-- [Automation Scoper](https://sdfmgroup.com/ai-gap-check): a free, conversational assessment (about 10 minutes) that produces a gap report, a readiness score and the projected return of closing the gaps, with a PDF to keep.
+- [Automation Scoper](https://sdfmgroup.com/ai-gap-check): a free, two-minute assessment: six quick questions show your three biggest automation gaps, the hours and money behind each, and a first step for each, with a fuller report and PDF available.
 - [Sample report](https://sdfmgroup.com/sample-report): a full example scoper report for an anonymised 28-person consultancy, with gaps, readiness scores and projected return.
 - [Case examples](https://sdfmgroup.com/case-summaries): three illustrative before-and-after examples (a custom build, an industry system and a scoper-led project). Typical results, not specific clients.
 - [Industry software](https://sdfmgroup.com/industry-solutions): end-to-end, ready-made systems for specific industries, so a business does not need to hire a developer. The first systems are coming soon.
 - [Custom builds](https://sdfmgroup.com/custom-builds): custom software built around a business's own workflow, quoted per project after scoping, delivered in milestones, with training and support.
+
+<!-- guides:start -->
+## Guides
+
+- [All guides](https://sdfmgroup.com/guides/): practical guides on finding where automation pays off in a service business.
+- [Where automation pays off in a service business](https://sdfmgroup.com/guides/automation-for-service-businesses): The complete guide: the five places automation earns its keep in consultancies, agencies and professional firms, how to find your own gaps, and how to put a number on them.
+- [What to automate first](https://sdfmgroup.com/guides/which-processes-to-automate-first): A simple four-factor scoring method for choosing your first automation project, with example scores and a 30-day plan.
+- [How to calculate automation ROI](https://sdfmgroup.com/guides/automation-roi): The formula, how to work out the loaded cost of an hour, what to count and what not to, and a worked example with payback in months.
+<!-- guides:end -->
 
 ## Company
 

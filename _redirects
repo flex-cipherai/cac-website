@@ -8,6 +8,19 @@
 /sample-report.html       /sample-report       301!
 /case-summaries.html      /case-summaries      301!
 
+# Guides: .html addresses go to the clean URL (maintained by scripts/guides.mjs)
+<!-- guides:start -->
+/guides/index.html        /guides/             301!
+/guides/automation-for-service-businesses.html  /guides/automation-for-service-businesses  301!
+/guides/which-processes-to-automate-first.html  /guides/which-processes-to-automate-first  301!
+/guides/automation-roi.html  /guides/automation-roi  301!
+<!-- guides:end -->
+
+# Source and tooling folders are not pages
+/guides-src/*             /404                 404!
+/scripts/*                /404                 404!
+/.github/*                /404                 404!
+
 # Pages retired in the four-path redesign
 /services                 /                    301!
 /services.html            /                    301!
