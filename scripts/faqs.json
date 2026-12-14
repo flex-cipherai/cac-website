@@ -57,7 +57,7 @@
         },
         {
           "q": "What happens to my answers?",
-          "a": "They are used only to produce your results. The figures come from fixed rules, and an AI service, Google Gemini, writes the wording of your snapshot and report, so your answers are sent to it. Please do not enter passwords, ID numbers or personal details about your customers. Unfinished assessments are deleted after 30 days, and you can ask us to delete a finished one at any time. Details are in our <a href=\"/privacy-policy\">privacy policy</a>."
+          "a": "They are used only to produce your results. The figures come from fixed rules, and an AI service, Google Gemini, writes the wording of your snapshot and report, so your answers are sent to it. Please do not enter passwords, ID numbers or personal details about your customers. Unfinished assessments are deleted after 30 days unless you left your email address or asked us to contact you, and you can ask us to delete yours at any time. Details are in our <a href=\"/privacy-policy\">privacy policy</a>."
         }
       ]
     },
