@@ -76,7 +76,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css?v=9">
-  <link rel="stylesheet" href="/css/guides.css?v=2">
+  <link rel="stylesheet" href="/css/guides.css?v=3">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
   <link rel="icon" type="image/png" href="/assets/logo.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -120,7 +120,74 @@
       "serviceType": "Custom business software",
       "description": "Custom systems built around how a business works, quoted per project based on scoping.",
       "url": "https://sdfmgroup.com/custom-builds",
-      "provider": { "@type": "Organization", "@id": "https://sdfmgroup.com/#organization", "name": "SDFM Group Limited", "url": "https://sdfmgroup.com/" }
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://sdfmgroup.com/#organization",
+        "name": "SDFM Group Limited",
+        "url": "https://sdfmgroup.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sdfmgroup.com/custom-builds#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When does custom software make sense?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When ready-made tools and industry systems don't fit how your business works. Common signs are a spreadsheet kept beside the tool to hold what really matters, the same data typed into several systems, and staff workarounds for steps the tool cannot handle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a custom build cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every build is quoted per project after a scoping call, and you see the quote before you commit to anything. The price depends mainly on how many workflows and people the system covers, how many existing tools it connects to, and how much data has to be moved across."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a custom build take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on scope. A build around a single workflow usually takes a few weeks. Larger systems are split into milestones, with a progress update at each one, so you have something usable early instead of waiting for one big launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns the system after handover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You do. You own the code and your data, you receive documentation, and you are free to move to another developer if you ever want to."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will it work with the tools we already use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A custom build can connect to the tools you already rely on, such as your accounting software, CRM or email, instead of replacing them. Which connections are possible depends on each tool, and we confirm them during scoping."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the system goes live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We put the system live and train your team. Maintenance and support are available after handover."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Request a scoping call with the form on this page and tell us which process you want the system built around. We will contact you to agree a time. If you are not yet sure what to build, the free automation scoper is a good first step."
+          }
+        }
+      ]
     }
   ]
 }
@@ -274,6 +341,25 @@
         </div>
       </div>
     </section>
+
+    <!-- faq:start -->
+    <section class="section-paper section-tight faq-block" aria-labelledby="faq-h">
+      <div class="container">
+        <div class="g-wrap">
+          <h2 class="h2" id="faq-h">Questions about custom builds</h2>
+          <div class="g-faq">
+            <details><summary>When does custom software make sense?</summary><div><p>When ready-made tools and industry systems don't fit how your business works. Common signs are a spreadsheet kept beside the tool to hold what really matters, the same data typed into several systems, and staff workarounds for steps the tool cannot handle.</p></div></details>
+            <details><summary>How much does a custom build cost?</summary><div><p>Every build is quoted per project after a scoping call, and you see the quote before you commit to anything. The price depends mainly on how many workflows and people the system covers, how many existing tools it connects to, and how much data has to be moved across.</p></div></details>
+            <details><summary>How long does a custom build take?</summary><div><p>It depends on scope. A build around a single workflow usually takes a few weeks. Larger systems are split into milestones, with a progress update at each one, so you have something usable early instead of waiting for one big launch.</p></div></details>
+            <details><summary>Who owns the system after handover?</summary><div><p>You do. You own the code and your data, you receive documentation, and you are free to move to another developer if you ever want to.</p></div></details>
+            <details><summary>Will it work with the tools we already use?</summary><div><p>A custom build can connect to the tools you already rely on, such as your accounting software, CRM or email, instead of replacing them. Which connections are possible depends on each tool, and we confirm them during scoping.</p></div></details>
+            <details><summary>What happens after the system goes live?</summary><div><p>We put the system live and train your team. Maintenance and support are available after handover.</p></div></details>
+            <details><summary>How do we get started?</summary><div><p>Request a scoping call with the form on this page and tell us which process you want the system built around. We will contact you to agree a time. If you are not yet sure what to build, the free <a href="/ai-gap-check">automation scoper</a> is a good first step.</p></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- faq:end -->
 
     <!-- guides:start -->
 

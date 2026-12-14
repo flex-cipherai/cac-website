@@ -1,0 +1,125 @@
+{
+  "_note": "FAQ blocks for service pages. Edit here, then run: node scripts/faqs.mjs. It writes the visible FAQ between <!-- faq:start/end --> and the matching FAQPage node into the page's JSON-LD. Answers may contain simple HTML; link only to pages that are live.",
+  "pages": {
+    "index.html": {
+      "url": "https://sdfmgroup.com/",
+      "heading": "Questions businesses ask us",
+      "items": [
+        {
+          "q": "What does SDFM Group do?",
+          "a": "SDFM Group helps businesses find where AI and automation will save time and money, then builds the systems to get there. There are three ways to work with us: a free automation scoper that shows your biggest gaps, ready-made software for specific industries, and custom software built around your own workflow."
+        },
+        {
+          "q": "Where is SDFM Group based, and who do you work with?",
+          "a": "We are based in Nairobi, Kenya, and serve businesses worldwide. We work with small and mid-sized businesses, from service firms such as consultancies, agencies and professional practices to sectors like security, manufacturing, logistics and retail."
+        },
+        {
+          "q": "Where should a business start with AI and automation?",
+          "a": "Start with the task that happens often, follows clear rules, takes real staff time and sits close to revenue or cash, such as replying to new enquiries or chasing invoices. The free <a href=\"/ai-gap-check\">automation scoper</a> finds your three biggest gaps in about two minutes, and our guide on <a href=\"/guides/which-processes-to-automate-first\">what to automate first</a> explains the method."
+        },
+        {
+          "q": "What is the difference between AI and automation?",
+          "a": "Automation follows fixed rules: when this happens, do that. AI handles work that involves reading or writing, such as drafting a document, summarising a call or answering questions from your own files. Most early wins are plain automation. AI is added where it saves real time, with a person checking anything that reaches a client."
+        },
+        {
+          "q": "Do I need to hire a developer to automate my business?",
+          "a": "No. Many first steps are settings in tools you already pay for. When the work spans several systems or needs a workflow no ready-made tool supports, we build it for you, so you get the system without hiring a developer."
+        },
+        {
+          "q": "How much does it cost to work with SDFM Group?",
+          "a": "The automation scoper is free. Custom builds are quoted per project after a scoping call, and you see the quote before you commit to anything. Our industry systems are in development, and you can request a demo to hear about them first."
+        }
+      ]
+    },
+    "ai-gap-check.html": {
+      "url": "https://sdfmgroup.com/ai-gap-check",
+      "heading": "Questions about the automation scoper",
+      "items": [
+        {
+          "q": "Is the automation scoper really free?",
+          "a": "Yes. There is no sign-up, no call and no payment. You see your snapshot as soon as you answer the six questions."
+        },
+        {
+          "q": "How long does it take?",
+          "a": "About two minutes for the six questions and your snapshot. If you want a full written report and PDF for your top area, there are about five more questions."
+        },
+        {
+          "q": "What will I get?",
+          "a": "A readiness score, your three biggest automation gaps in plain English, the hours a week and the money a year behind them with the sum shown, and a first step for each gap that you can take this month with tools you already have. The optional full report adds root causes and first steps for your top area, with a PDF to keep. See a <a href=\"/sample-report\">sample report</a>."
+        },
+        {
+          "q": "Do I have to give my email or phone number?",
+          "a": "No. Nobody contacts you unless you ask. At the end you can email the results to yourself, or ask us to cost and prioritise the fixes."
+        },
+        {
+          "q": "How accurate are the figures?",
+          "a": "They are estimates based on your answers and typical results for similar businesses: a range to test, not a promise or an audit. Our guide on <a href=\"/guides/automation-roi\">calculating automation ROI</a> shows how to check them against your own numbers."
+        },
+        {
+          "q": "What happens to my answers?",
+          "a": "They are used only to produce your results. The figures come from fixed rules, and an AI service, Google Gemini, writes the wording of your snapshot and report, so your answers are sent to it. Please do not enter passwords, ID numbers or personal details about your customers. Unfinished assessments are deleted after 30 days, and you can ask us to delete a finished one at any time. Details are in our <a href=\"/privacy-policy\">privacy policy</a>."
+        }
+      ]
+    },
+    "custom-builds.html": {
+      "url": "https://sdfmgroup.com/custom-builds",
+      "heading": "Questions about custom builds",
+      "items": [
+        {
+          "q": "When does custom software make sense?",
+          "a": "When ready-made tools and industry systems don't fit how your business works. Common signs are a spreadsheet kept beside the tool to hold what really matters, the same data typed into several systems, and staff workarounds for steps the tool cannot handle."
+        },
+        {
+          "q": "How much does a custom build cost?",
+          "a": "Every build is quoted per project after a scoping call, and you see the quote before you commit to anything. The price depends mainly on how many workflows and people the system covers, how many existing tools it connects to, and how much data has to be moved across."
+        },
+        {
+          "q": "How long does a custom build take?",
+          "a": "It depends on scope. A build around a single workflow usually takes a few weeks. Larger systems are split into milestones, with a progress update at each one, so you have something usable early instead of waiting for one big launch."
+        },
+        {
+          "q": "Who owns the system after handover?",
+          "a": "You do. You own the code and your data, you receive documentation, and you are free to move to another developer if you ever want to."
+        },
+        {
+          "q": "Will it work with the tools we already use?",
+          "a": "A custom build can connect to the tools you already rely on, such as your accounting software, CRM or email, instead of replacing them. Which connections are possible depends on each tool, and we confirm them during scoping."
+        },
+        {
+          "q": "What happens after the system goes live?",
+          "a": "We put the system live and train your team. Maintenance and support are available after handover."
+        },
+        {
+          "q": "How do we get started?",
+          "a": "Request a scoping call with the form on this page and tell us which process you want the system built around. We will contact you to agree a time. If you are not yet sure what to build, the free <a href=\"/ai-gap-check\">automation scoper</a> is a good first step."
+        }
+      ]
+    },
+    "industry-solutions.html": {
+      "url": "https://sdfmgroup.com/industry-solutions",
+      "heading": "Questions about industry software",
+      "items": [
+        {
+          "q": "What is industry software?",
+          "a": "A ready-made system built end to end for one type of business, so it already reflects how that industry works. You get a complete system without hiring a developer or commissioning a custom build."
+        },
+        {
+          "q": "Which industries do you build for?",
+          "a": "We build for one industry at a time, and our first systems are in development. Use the form on this page to request a demo or to tell us your industry and what a system would need to handle, and we will let you know when one is ready."
+        },
+        {
+          "q": "How is industry software different from a custom build?",
+          "a": "Industry software is built once for many businesses in the same industry, so it is usually quicker to start with and costs less than building from scratch. A custom build is designed around one business's own workflow. If your way of working is common in your industry, industry software is usually the better fit. If it is unique to you, see <a href=\"/custom-builds\">custom builds</a>."
+        },
+        {
+          "q": "Can I suggest an industry?",
+          "a": "Yes. Choose \"Suggest an industry\" in the form and describe what a ready-made system would need to handle. Suggestions help us decide which industry to build for next."
+        },
+        {
+          "q": "Do I need a developer to use it?",
+          "a": "No. Industry systems are built end to end and ready to use, so you do not need to hire a developer."
+        }
+      ]
+    }
+  }
+}

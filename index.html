@@ -76,7 +76,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css?v=9">
-  <link rel="stylesheet" href="/css/guides.css?v=2">
+  <link rel="stylesheet" href="/css/guides.css?v=3">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
   <link rel="icon" type="image/png" href="/assets/logo.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -119,9 +119,30 @@
         "@type": "OfferCatalog",
         "name": "SDFM Group services",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automation Scoper", "url": "https://sdfmgroup.com/ai-gap-check" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Industry software", "url": "https://sdfmgroup.com/industry-solutions" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom software development", "url": "https://sdfmgroup.com/custom-builds" } }
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Automation Scoper",
+              "url": "https://sdfmgroup.com/ai-gap-check"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Industry software",
+              "url": "https://sdfmgroup.com/industry-solutions"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom software development",
+              "url": "https://sdfmgroup.com/custom-builds"
+            }
+          }
         ]
       },
       "knowsAbout": [
@@ -158,6 +179,60 @@
         "@type": "ImageObject",
         "url": "https://sdfmgroup.com/assets/hero-operations-map.webp"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sdfmgroup.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does SDFM Group do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SDFM Group helps businesses find where AI and automation will save time and money, then builds the systems to get there. There are three ways to work with us: a free automation scoper that shows your biggest gaps, ready-made software for specific industries, and custom software built around your own workflow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is SDFM Group based, and who do you work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We are based in Nairobi, Kenya, and serve businesses worldwide. We work with small and mid-sized businesses, from service firms such as consultancies, agencies and professional practices to sectors like security, manufacturing, logistics and retail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should a business start with AI and automation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with the task that happens often, follows clear rules, takes real staff time and sits close to revenue or cash, such as replying to new enquiries or chasing invoices. The free automation scoper finds your three biggest gaps in about two minutes, and our guide on what to automate first explains the method."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between AI and automation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Automation follows fixed rules: when this happens, do that. AI handles work that involves reading or writing, such as drafting a document, summarising a call or answering questions from your own files. Most early wins are plain automation. AI is added where it saves real time, with a person checking anything that reaches a client."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to hire a developer to automate my business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Many first steps are settings in tools you already pay for. When the work spans several systems or needs a workflow no ready-made tool supports, we build it for you, so you get the system without hiring a developer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to work with SDFM Group?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The automation scoper is free. Custom builds are quoted per project after a scoping call, and you see the quote before you commit to anything. Our industry systems are in development, and you can request a demo to hear about them first."
+          }
+        }
+      ]
     }
   ]
 }
@@ -291,6 +366,24 @@
         </div>
       </div>
     </section>
+
+    <!-- faq:start -->
+    <section class="section-paper section-tight faq-block" aria-labelledby="faq-h">
+      <div class="container">
+        <div class="g-wrap">
+          <h2 class="h2" id="faq-h">Questions businesses ask us</h2>
+          <div class="g-faq">
+            <details><summary>What does SDFM Group do?</summary><div><p>SDFM Group helps businesses find where AI and automation will save time and money, then builds the systems to get there. There are three ways to work with us: a free automation scoper that shows your biggest gaps, ready-made software for specific industries, and custom software built around your own workflow.</p></div></details>
+            <details><summary>Where is SDFM Group based, and who do you work with?</summary><div><p>We are based in Nairobi, Kenya, and serve businesses worldwide. We work with small and mid-sized businesses, from service firms such as consultancies, agencies and professional practices to sectors like security, manufacturing, logistics and retail.</p></div></details>
+            <details><summary>Where should a business start with AI and automation?</summary><div><p>Start with the task that happens often, follows clear rules, takes real staff time and sits close to revenue or cash, such as replying to new enquiries or chasing invoices. The free <a href="/ai-gap-check">automation scoper</a> finds your three biggest gaps in about two minutes, and our guide on <a href="/guides/which-processes-to-automate-first">what to automate first</a> explains the method.</p></div></details>
+            <details><summary>What is the difference between AI and automation?</summary><div><p>Automation follows fixed rules: when this happens, do that. AI handles work that involves reading or writing, such as drafting a document, summarising a call or answering questions from your own files. Most early wins are plain automation. AI is added where it saves real time, with a person checking anything that reaches a client.</p></div></details>
+            <details><summary>Do I need to hire a developer to automate my business?</summary><div><p>No. Many first steps are settings in tools you already pay for. When the work spans several systems or needs a workflow no ready-made tool supports, we build it for you, so you get the system without hiring a developer.</p></div></details>
+            <details><summary>How much does it cost to work with SDFM Group?</summary><div><p>The automation scoper is free. Custom builds are quoted per project after a scoping call, and you see the quote before you commit to anything. Our industry systems are in development, and you can request a demo to hear about them first.</p></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- faq:end -->
 
     <!-- guides:start -->
     <section class="section-paper section-tight" aria-labelledby="guides-h">

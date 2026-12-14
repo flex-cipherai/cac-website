@@ -107,3 +107,9 @@
 .sr-guide { font-size: 0.9375rem; font-weight: 700; }
 .sr-guide a { color: var(--fg); border-bottom: 2px solid var(--red); }
 .sr-guide a:hover { color: var(--accent-text); }
+
+/* FAQ block on service pages (content from scripts/faqs.json) */
+.faq-block .h2 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.3rem); margin-bottom: 8px; }
+.faq-block .g-faq { margin-top: 20px !important; color: var(--fg-body); font-size: 1.0625rem; line-height: 1.7; }
+.faq-block .g-faq a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.faq-block + .section-paper { padding-top: 0; }

@@ -76,7 +76,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css?v=9">
-  <link rel="stylesheet" href="/css/guides.css?v=2">
+  <link rel="stylesheet" href="/css/guides.css?v=3">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
   <link rel="icon" type="image/png" href="/assets/logo.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -120,7 +120,58 @@
       "serviceType": "Ready-made business software for specific industries",
       "description": "End-to-end systems built for a specific industry, so a business gets a ready-made system instead of hiring a developer.",
       "url": "https://sdfmgroup.com/industry-solutions",
-      "provider": { "@type": "Organization", "@id": "https://sdfmgroup.com/#organization", "name": "SDFM Group Limited", "url": "https://sdfmgroup.com/" }
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://sdfmgroup.com/#organization",
+        "name": "SDFM Group Limited",
+        "url": "https://sdfmgroup.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sdfmgroup.com/industry-solutions#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is industry software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A ready-made system built end to end for one type of business, so it already reflects how that industry works. You get a complete system without hiring a developer or commissioning a custom build."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which industries do you build for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We build for one industry at a time, and our first systems are in development. Use the form on this page to request a demo or to tell us your industry and what a system would need to handle, and we will let you know when one is ready."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is industry software different from a custom build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Industry software is built once for many businesses in the same industry, so it is usually quicker to start with and costs less than building from scratch. A custom build is designed around one business's own workflow. If your way of working is common in your industry, industry software is usually the better fit. If it is unique to you, see custom builds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I suggest an industry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose \"Suggest an industry\" in the form and describe what a ready-made system would need to handle. Suggestions help us decide which industry to build for next."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a developer to use it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Industry systems are built end to end and ready to use, so you do not need to hire a developer."
+          }
+        }
+      ]
     }
   ]
 }
@@ -273,6 +324,23 @@
         </div>
       </div>
     </section>
+
+    <!-- faq:start -->
+    <section class="section-paper section-tight faq-block" aria-labelledby="faq-h">
+      <div class="container">
+        <div class="g-wrap">
+          <h2 class="h2" id="faq-h">Questions about industry software</h2>
+          <div class="g-faq">
+            <details><summary>What is industry software?</summary><div><p>A ready-made system built end to end for one type of business, so it already reflects how that industry works. You get a complete system without hiring a developer or commissioning a custom build.</p></div></details>
+            <details><summary>Which industries do you build for?</summary><div><p>We build for one industry at a time, and our first systems are in development. Use the form on this page to request a demo or to tell us your industry and what a system would need to handle, and we will let you know when one is ready.</p></div></details>
+            <details><summary>How is industry software different from a custom build?</summary><div><p>Industry software is built once for many businesses in the same industry, so it is usually quicker to start with and costs less than building from scratch. A custom build is designed around one business's own workflow. If your way of working is common in your industry, industry software is usually the better fit. If it is unique to you, see <a href="/custom-builds">custom builds</a>.</p></div></details>
+            <details><summary>Can I suggest an industry?</summary><div><p>Yes. Choose "Suggest an industry" in the form and describe what a ready-made system would need to handle. Suggestions help us decide which industry to build for next.</p></div></details>
+            <details><summary>Do I need a developer to use it?</summary><div><p>No. Industry systems are built end to end and ready to use, so you do not need to hire a developer.</p></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- faq:end -->
 
     <!-- guides:start -->
 
