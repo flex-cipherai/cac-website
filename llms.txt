@@ -1,14 +1,14 @@
 # SDFM Group Limited
 
-> SDFM Group is a company that helps businesses find where AI and automation will pay off, then builds the systems. It offers a free automation scoper, industry software and custom software builds.
+> SDFM Group is a company that helps businesses find where AI and automation will pay off, then builds the systems. It is based in Nairobi, Kenya, and serves businesses worldwide. It offers a free automation scoper, industry software and custom software builds.
 
 ## Services
 
-- [Automation Scoper](https://sdfmgroup.com/ai-gap-check): a free, two-minute assessment: six quick questions show your three biggest automation gaps, the hours and money behind each, and a first step for each, with a fuller report and PDF available.
-- [Sample report](https://sdfmgroup.com/sample-report): a full example scoper report for an anonymised 28-person consultancy, with gaps, readiness scores and projected return.
+- [Automation Scoper](https://sdfmgroup.com/ai-gap-check): a free, two-minute assessment: six quick questions show your three biggest automation gaps, the hours and money behind each, and a first step for each, with no sign-up. About five more questions give an optional full report and PDF on the area that costs the most time.
+- [Sample report](https://sdfmgroup.com/sample-report): a whole-business example for an anonymised 28-person consultancy, with eight gaps, readiness scores and projected return. The free scoper's own full report covers one area.
 - [Case examples](https://sdfmgroup.com/case-summaries): three illustrative before-and-after examples (a custom build, an industry system and a scoper-led project). Typical results, not specific clients.
-- [Industry software](https://sdfmgroup.com/industry-solutions): end-to-end, ready-made systems for specific industries, so a business does not need to hire a developer. The first systems are coming soon.
-- [Custom builds](https://sdfmgroup.com/custom-builds): custom software built around a business's own workflow, quoted per project after scoping, delivered in milestones, with training and support.
+- [Industry software](https://sdfmgroup.com/industry-solutions): end-to-end, ready-made systems for specific industries, so a business does not need to hire a developer. The first systems are in development.
+- [Custom builds](https://sdfmgroup.com/custom-builds): custom software built around a business's own workflow, quoted per project after a scoping call, delivered in milestones, with team training, and support available after handover. The client owns the code and data.
 
 <!-- guides:start -->
 ## Guides
@@ -23,4 +23,4 @@
 ## Company
 
 - [Contact](https://sdfmgroup.com/contact): WhatsApp, phone, email and an enquiry form.
-- [Privacy policy](https://sdfmgroup.com/privacy-policy): how personal data is collected and used, under the GDPR, the CCPA and other applicable data protection laws.
+- [Privacy policy](https://sdfmgroup.com/privacy-policy): how personal data is collected and used, under the Kenya Data Protection Act, the GDPR and the CCPA.
