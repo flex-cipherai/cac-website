@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://sdfmgroup.com/sample-report</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sdfmgroup.com/case-summaries</loc>
@@ -18,11 +18,11 @@
   </url>
   <url>
     <loc>https://sdfmgroup.com/industry-solutions</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sdfmgroup.com/custom-builds</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sdfmgroup.com/contact</loc>
@@ -35,23 +35,27 @@
 <!-- guides:start -->
   <url>
     <loc>https://sdfmgroup.com/guides/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sdfmgroup.com/guides/automation-for-service-businesses</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sdfmgroup.com/guides/which-processes-to-automate-first</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sdfmgroup.com/guides/automation-roi</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sdfmgroup.com/guides/lead-response-time</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://sdfmgroup.com/guides/invoicing-and-payment-reminders</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 <!-- guides:end -->
 </urlset>
